@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>26CGEO201: Atmosphere &amp; Hydrosphere — Interactive UG Ebook</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #f4f7fa;
+      --bg-surface: #ffffff;
+      --bg-muted: #eef3f8;
+      --border-color: #dbe4ee;
+      --text-main: #132238;
+      --text-muted: #52647a;
+      --accent-primary: #0f4c81;
+      --accent-teal: #0d9488;
+      --accent-teal-soft: #e6f6f4;
+      --accent-amber-soft: #fef6e6;
+    }
+    html.dark {
+      --bg-page: #0b1420;
+      --bg-surface: #121e2e;
+      --bg-muted: #19283c;
+      --border-color: #253850;
+      --text-main: #eaf0f7;
+      --text-muted: #9eb0c7;
+      --accent-primary: #4ea1e8;
+      --accent-teal: #2dd4bf;
+      --accent-teal-soft: #113538;
+      --accent-amber-soft: #2e2412;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+    }
+    .muted-surface {
+      background-color: var(--bg-muted);
+      border: 1px solid var(--border-color);
+    }
+    .text-muted { color: var(--text-muted); }
+    .accent-teal-bg { background-color: var(--accent-teal-soft); }
+    .accent-amber-bg { background-color: var(--accent-amber-soft); }
+
+    /* Hide scrollbar on mobile horizontal tab bar */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Clickable bold glossary terms inside Notes */
+    .glossary-term {
+      font-weight: 700;
+      color: var(--accent-teal);
+      border-bottom: 1.5px dashed var(--accent-teal);
+      cursor: pointer;
+      padding: 0 2px;
+      border-radius: 3px;
+      transition: background-color 0.15s ease;
+    }
+    .glossary-term:hover {
+      background-color: var(--accent-teal-soft);
+    }
+
+    /* Lecture Mode */
+    body.lecture-mode #desktop-sidebar { display: none !important; }
+    body.lecture-mode #main-content-wrap { max-width: 1120px; margin: 0 auto; font-size: 1.12rem; }
+    body.lecture-mode h1, body.lecture-mode h2 { font-size: 1.45em; }
+
+    /* Flashcard 3D flip */
+    .flashcard-inner {
+      transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flashcard.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Clean Print / PDF Export for Assignments */
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      header, #desktop-sidebar, #mobile-drawer, #tab-bar-wrap, #topic-footer-nav, .no-print {
+        display: none !important;
+      }
+      .surface-card { border: 1px solid #ccc !important; box-shadow: none !important; }
+      textarea, input { border: 1px solid #999 !important; background: #fff !important; color: #000 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Utility Header -->
+  <header class="surface-card sticky top-0 z-30 border-b">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="menu-toggle-btn" type="button" aria-label="Toggle syllabus menu"
+          class="p-2 rounded-lg hover:bg-slate-200/50 dark:hover:bg-slate-700/50 transition">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center text-white shrink-0"
+               style="background: linear-gradient(135deg, #0f4c81, #0d9488);">
+            <i data-lucide="globe-2" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="font-bold text-sm sm:text-base truncate leading-tight">
+              26CGEO201: Atmosphere &amp; Hydrosphere
+            </div>
+            <div class="text-[11px] text-muted truncate hidden sm:block">
+              B.A. / B.Sc. Geography (Sem II) &bull; 4 Credits &bull; 60 Hours
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search + Desktop Controls -->
+      <div class="flex items-center gap-2">
+        <div class="relative hidden sm:block w-56 md:w-64">
+          <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="global-search" type="text" placeholder="Search topics, terms..."
+            class="w-full pl-9 pr-3 py-1.5 text-sm rounded-lg muted-surface focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <button id="mobile-search-btn" type="button" aria-label="Search"
+          class="sm:hidden p-2 rounded-lg hover:bg-slate-200/50 dark:hover:bg-slate-700/50">
+          <i data-lucide="search" class="w-5 h-5"></i>
+        </button>
+        <button id="lecture-mode-btn" type="button" title="Toggle Projector / Lecture Mode"
+          class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg muted-surface hover:border-teal-500 transition">
+          <i data-lucide="presentation" class="w-4 h-4 text-teal-600 dark:text-teal-400"></i>
+          <span id="lecture-btn-label">Lecture Mode</span>
+        </button>
+        <button id="resources-btn" type="button" title="Syllabus & Readings"
+          class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg muted-surface hover:border-teal-500 transition">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>Readings</span>
+        </button>
+        <button id="dark-mode-btn" type="button" aria-label="Toggle Dark Mode"
+          class="hidden sm:inline-flex p-2 rounded-lg muted-surface hover:border-teal-500 transition">
+          <i id="dark-mode-icon" data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Expandable Search Bar -->
+    <div id="mobile-search-bar" class="hidden sm:hidden px-3 pb-2.5">
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+        <input id="mobile-search-input" type="text" placeholder="Search topics, terms..."
+          class="w-full pl-9 pr-3 py-1.5 text-sm rounded-lg muted-surface focus:outline-none focus:ring-2 focus:ring-teal-500" />
+      </div>
+    </div>
+
+    <!-- Thin Course Progress Bar -->
+    <div class="w-full h-1 bg-slate-200 dark:bg-slate-800">
+      <div id="course-progress-bar" class="h-1 bg-teal-600 transition-all duration-300" style="width: 15%;"></div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 max-w-[1440px] w-full mx-auto flex relative">
+
+    <!-- Desktop Sidebar -->
+    <aside id="desktop-sidebar" class="hidden lg:flex flex-col w-72 shrink-0 border-r surface-card h-[calc(100vh-3.75rem)] sticky top-[3.75rem] overflow-y-auto">
+      <div class="p-4 border-b" style="border-color: var(--border-color);">
+        <div class="flex items-center justify-between text-xs font-semibold text-muted uppercase tracking-wider mb-1">
+          <span>Syllabus Units</span>
+          <span id="sidebar-progress-text" class="text-teal-600 dark:text-teal-400">1 / 23 Topics</span>
+        </div>
+        <p class="text-xs text-muted">60 Contact Hours &bull; 100 Marks</p>
+      </div>
+      <nav id="desktop-syllabus-nav" class="p-2.5 space-y-1.5 flex-1"></nav>
+    </aside>
+
+    <!-- Mobile / Tablet Slide-over Drawer -->
+    <div id="mobile-drawer" class="fixed inset-0 z-40 hidden">
+      <div id="mobile-drawer-backdrop" class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
+      <div class="relative w-80 max-w-[85vw] h-full surface-card flex flex-col shadow-2xl">
+        <div class="p-4 border-b flex items-center justify-between" style="border-color: var(--border-color);">
+          <div>
+            <div class="font-bold text-sm">Syllabus &amp; Controls</div>
+            <div class="text-xs text-muted">26CGEO201 &bull; 5 Units</div>
+          </div>
+          <button id="close-drawer-btn" type="button" class="p-1.5 rounded-lg hover:bg-slate-200/50 dark:hover:bg-slate-700/50">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <!-- Mobile-only utility buttons tucked cleanly into drawer -->
+        <div class="p-3 border-b grid grid-cols-3 gap-2" style="border-color: var(--border-color);">
+          <button id="drawer-dark-btn" type="button" class="flex flex-col items-center gap-1 p-2 rounded-lg muted-surface text-xs font-medium">
+            <i data-lucide="moon" class="w-4 h-4"></i>
+            <span>Theme</span>
+          </button>
+          <button id="drawer-lecture-btn" type="button" class="flex flex-col items-center gap-1 p-2 rounded-lg muted-surface text-xs font-medium">
+            <i data-lucide="presentation" class="w-4 h-4 text-teal-600"></i>
+            <span>Lecture</span>
+          </button>
+          <button id="drawer-resources-btn" type="button" class="flex flex-col items-center gap-1 p-2 rounded-lg muted-surface text-xs font-medium">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+            <span>Readings</span>
+          </button>
+        </div>
+        <nav id="mobile-syllabus-nav" class="p-2.5 space-y-1.5 flex-1 overflow-y-auto"></nav>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main id="main-content-wrap" class="flex-1 min-w-0 p-3 sm:p-6 space-y-4">
+
+      <!-- Search Results Banner (Hidden unless searching) -->
+      <div id="search-results-panel" class="hidden surface-card rounded-xl p-4 shadow-xs">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-bold text-sm">Search Results</h3>
+          <button id="clear-search-btn" type="button" class="text-xs text-teal-600 font-semibold hover:underline">Clear</button>
+        </div>
+        <div id="search-results-list" class="space-y-2 text-sm"></div>
+      </div>
+
+      <!-- Breadcrumb + Topic Header -->
+      <div class="surface-card rounded-xl p-4 sm:p-5 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div id="topic-breadcrumb" class="text-xs font-semibold text-teal-600 dark:text-teal-400"></div>
+          <div class="flex items-center gap-2">
+            <span id="topic-co-badge" class="px-2.5 py-0.5 text-xs font-bold rounded-full accent-teal-bg text-teal-700 dark:text-teal-300"></span>
+            <button id="mark-complete-btn" type="button"
+              class="px-2.5 py-1 text-xs font-semibold rounded-lg muted-surface hover:border-teal-500 flex items-center gap-1 transition">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+              <span id="mark-complete-label">Mark Studied</span>
+            </button>
+          </div>
+        </div>
+        <h1 id="topic-title" class="text-xl sm:text-2xl font-extrabold tracking-tight"></h1>
+        <p id="topic-subtitle" class="text-sm text-muted mt-1"></p>
+
+        <!-- Single-Row 6-Tab Bar (Horizontally scrollable on mobile) -->
+        <div id="tab-bar-wrap" class="mt-4 pt-2 border-t overflow-x-auto no-scrollbar" style="border-color: var(--border-color);">
+          <div id="tab-bar" class="flex items-center gap-1 min-w-max" role="tablist">
+            <button data-tab="notes" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg flex items-center gap-1.5 transition">
+              <i data-lucide="file-text" class="w-4 h-4"></i><span>Notes</span>
+            </button>
+            <button data-tab="diagrams" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg flex items-center gap-1.5 transition">
+              <i data-lucide="map" class="w-4 h-4"></i><span>Diagrams &amp; Maps</span>
+            </button>
+            <button data-tab="lab" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg flex items-center gap-1.5 transition">
+              <i data-lucide="gamepad-2" class="w-4 h-4"></i><span>Lab &amp; Games</span>
+            </button>
+            <button data-tab="quizzes" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg flex items-center gap-1.5 transition">
+              <i data-lucide="help-circle" class="w-4 h-4"></i><span>Quizzes</span>
+            </button>
+            <button data-tab="assignments" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg flex items-center gap-1.5 transition">
+              <i data-lucide="clipboard-check" class="w-4 h-4"></i><span>Assignments</span>
+            </button>
+            <button data-tab="glossary" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg flex items-center gap-1.5 transition">
+              <i data-lucide="book-a" class="w-4 h-4"></i><span>Glossary</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Tab Panel -->
+      <section id="tab-panel" class="space-y-4"></section>
+
+      <!-- Previous / Next Topic Footer -->
+      <div id="topic-footer-nav" class="flex items-center justify-between pt-2 pb-6">
+        <button id="prev-topic-btn" type="button" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg surface-card hover:border-teal-500 flex items-center gap-1.5 disabled:opacity-40">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i><span>Previous Topic</span>
+        </button>
+        <button id="next-topic-btn" type="button" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg text-white flex items-center gap-1.5 disabled:opacity-40"
+          style="background-color: #0f4c81;">
+          <span>Next Topic</span><i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Inline Glossary Popover -->
+  <div id="glossary-popover" class="fixed z-50 hidden max-w-xs surface-card rounded-xl p-3.5 shadow-xl border-2 border-teal-500/60">
+    <div class="flex items-start justify-between gap-2 mb-1">
+      <div id="popover-term" class="font-bold text-sm text-teal-700 dark:text-teal-300"></div>
+      <button id="close-popover-btn" type="button" class="text-muted hover:text-main p-0.5">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <p id="popover-def" class="text-xs leading-relaxed text-muted"></p>
+  </div>
+
+  <!-- Course Readings & E-Content Modal -->
+  <div id="resources-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+    <div class="surface-card rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+      <div class="p-4 border-b flex items-center justify-between" style="border-color: var(--border-color);">
+        <div>
+          <h2 class="font-bold text-base">Course Readings, Journals &amp; E-Content</h2>
+          <p class="text-xs text-muted">Official 26CGEO201 Syllabus References (2026–27)</p>
+        </div>
+        <button id="close-resources-btn" type="button" class="p-1.5 rounded-lg hover:bg-slate-200/50 dark:hover:bg-slate-700/50">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="resources-modal-body" class="p-4 overflow-y-auto space-y-4 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    // =========================================================================
+    // MODULAR COURSE DATA — Update or add Units/Topics cleanly here!
+    // =========================================================================
+    const COURSE_META = {
+      code: '26CGEO201',
+      title: 'Atmosphere & Hydrosphere',
+      credits: 4,
+      maxMarks: 100,
+      hoursPerWeek: 4,
+      totalHours: 60,
+      essentialReadings: [
+        'Critchfield, H. — General Climatology, Prentice Hall, New York, 2002',
+        'Mathur, J.R. — Climatology, McGraw Hill, New York',
+        'Patterson, S. — Introduction to Meteorology, McGraw Hill Book Co., London',
+        'Stringer, E.T. — Foundation of Climatology, Surjeet Publications, Delhi, 1982',
+        'Thurman, H.B. — Introductory Oceanography, Charles E. Merrill Publishing Co., 1984',
+        'Gerald, S. — General Oceanography: An Introduction, John Wiley & Sons, New York, 1980',
+        'Lal, D.S. — Climatology, Allahabad Publications',
+        'Singh, Savinder — Physical Geography, Pravalika Publications, Allahabad, 2019',
+        'Trewartha, G.T. & Horn, L.H. — An Introduction to Climate, 5th Ed.'
+      ],
+      eContent: [
+        { label: 'NPTEL Climatology Course', url: 'https://onlinecourses.nptel.ac.in/noc19_ce46/preview' },
+        { label: 'e-PG Pathshala (INFLIBNET)', url: 'https://epgp.inflibnet.ac.in/Home/Download' },
+        { label: 'ePathshala (NCERT/GOI)', url: 'https://epathshala.nic.in/' },
+        { label: 'IGNOU eGyanKosh', url: 'https://egyankosh.ac.in' },
+        { label: 'Royal Meteorological Society Journal', url: 'https://rmets.onlinelibrary.wiley.com/journal/10970088' }
+      ]
+    };
+
+    const GLOSSARY_1_1 = [
+      { term: 'Climatology', def: 'The science of climate: the study of the long-term state of the atmosphere, its spatial patterns, the processes producing them, and their changes and uses.' },
+      { term: 'Meteorology', def: 'The atmospheric science that explains the physics of the atmosphere and forecasts day-to-day weather.' },
+      { term: 'Climatic Normal', def: 'The 30-year (or longer) standard average of weather defined by the World Meteorological Organization (WMO); currently 1991–2020.' },
+      { term: 'Insolation', def: 'Incoming solar radiation reaching Earth, governed primarily by latitude (sun angle) and day length.' },
+      { term: 'Lapse Rate', def: 'The rate at which air temperature decreases with increasing altitude—approximately 6.5 °C per km in the troposphere.' },
+      { term: 'Maritime Climate', def: 'A coastal climate moderated by the slow heating and cooling of water, showing a small annual temperature range (e.g., Mumbai).' },
+      { term: 'Continental Climate', def: 'An interior landmass climate with extreme seasonal contrasts and a large annual temperature range (e.g., Delhi).' },
+      { term: 'Rain-Shadow', def: 'A dry region on the leeward side of a mountain barrier where descending air warms and dries after losing moisture on the windward slope (e.g., Deccan Plateau leeward of the Western Ghats).' },
+      { term: 'Urban Heat Island', def: 'A localized microclimate effect where cities record higher temperatures than surrounding rural areas due to built surfaces and human activity.' },
+      { term: 'Cryosphere', def: 'The frozen water component of Earth’s climate system, including glaciers, ice sheets, sea ice, and snow cover.' },
+      { term: 'Lithosphere', def: 'The solid land surface and crust component of the climate system that interacts with air and water.' },
+      { term: 'Feedback', def: 'An exchange of heat, water, or carbon among climate-system spheres that amplifies or dampens variability (e.g., El Niño) and long-term climate change.' },
+      { term: 'Physical Climatology', def: 'Branch of climatology explaining energy balance, radiation, heat transfer, and atmospheric processes.' },
+      { term: 'Regional Climatology', def: 'Also called descriptive climatology; maps and classifies climate zones (such as the Köppen system) across places and scales.' },
+      { term: 'Dynamic Climatology', def: 'Branch examining large-scale atmospheric and oceanic motion and global circulation patterns.' },
+      { term: 'Applied Climatology', def: 'Branch using climate data to solve practical problems in agriculture, water management, energy, health, and urban design.' }
+    ];
+
+    const UNITS = [
+      {
+        id: 'unit1',
+        code: 'Unit I',
+        title: 'Atmosphere',
+        hours: 12,
+        co: 'CO11',
+        coText: 'Analyse the basics of Atmosphere, temperature patterns, heat budget and insolation on global level.',
+        topics: [
+          {
+            id: '1.1',
+            title: '1.1 Introduction to Climatology',
+            populated: true,
+            subtitle: 'Definition, Weather vs. Climate, Key Elements, 8 Controls, 5-Sphere Climate System & Branches',
+            notes: [
+              {
+                step: 'Step 1 · Meaning & Origin',
+                bullets: [
+                  '**Climatology** is the science of climate—studying the **long-term state of the atmosphere**, its spatial patterns, underlying processes, and human uses.',
+                  'Etymology: Greek **klima** (inclination/angle of the Sun’s rays) + **logos** (study).',
+                  'Acts as the **geographical counterpart of meteorology**: **Meteorology** explains atmospheric physics and forecasts **day-to-day weather**, whereas **Climatology** generalizes weather over **decades** and asks *where* and *why* climates differ.'
+                ]
+              },
+              {
+                step: 'Step 2 · Weather vs. Climate (WMO Standard)',
+                table: {
+                  headers: ['Basis', 'Weather', 'Climate'],
+                  rows: [
+                    ['Meaning', 'Atmospheric state at a place at a given moment', 'Average & extremes of weather over a long period'],
+                    ['Time Span', 'Hours to days', '30+ years (WMO Climatic Normal: 1991–2020)'],
+                    ['Spatial Scale', 'Local; shifts over short distances', 'Regional to global'],
+                    ['Variability', 'Changes constantly', 'Stable over decades; shifts over long periods'],
+                    ['Studied By', 'Meteorology', 'Climatology'],
+                    ['India Example', 'A heatwave over Delhi this week', 'Delhi’s hot, semi-arid climate with summer monsoon']
+                  ]
+                },
+                bullets: [
+                  'Climate includes **variability, seasonality, and frequency of extremes** (e.g., cyclone tracks, drought return periods)—not just averages.'
+                ]
+              },
+              {
+                step: 'Step 3 · Five Core Elements of Climate',
+                bullets: [
+                  '**Temperature:** Hotness/coldness of air and its daily and seasonal cycles.',
+                  '**Precipitation:** Moisture falling as rain, snow, hail, sleet, dew, or frost.',
+                  '**Humidity:** Amount of water vapor/moisture present in the air.',
+                  '**Air Pressure & Wind:** Weight of the air column and horizontal movement from high to low pressure.',
+                  '**Cloud Cover & Sunshine:** Solar radiation reaching the surface and sky conditions.'
+                ]
+              },
+              {
+                step: 'Step 4 · Eight Controls of Climate',
+                bullets: [
+                  '**1. Latitude & 23.5° Axial Tilt:** Sets solar ray angle and day length (**Insolation**), creating seasons and temperature gradients from Torrid to Frigid zones.',
+                  '**2. Altitude (Elevation):** Air cools at ~**6.5 °C per km** (**Lapse Rate**), making **Shimla** and **Ooty** far cooler than plains at the same latitude.',
+                  '**3. Land–Water Distribution:** Water heats and cools slowly—coasts develop a **Maritime Climate** (small range, e.g., **Mumbai**), while interiors develop a **Continental Climate** (large range, e.g., **Delhi**).',
+                  '**4. Ocean Currents:** Warm currents moderate high-latitude coasts (NW Europe); cold currents chill coasts and sustain coastal deserts (**Atacama**, **Namib**).',
+                  '**5. Pressure Belts & Planetary Winds:** Transport heat and moisture; **onshore winds** bring rain, while **offshore winds** bring aridity.',
+                  '**6. Mountain Barriers:** The **Himalaya** shields India from bitter Central Asian cold; the **Western Ghats** trigger heavy windward rain and a **Rain-Shadow** over the Deccan Plateau.',
+                  '**7. Air Masses, Fronts & Storms:** Cyclones and **Western Disturbances** drive short-term weather variability.',
+                  '**8. Local Factors:** Slope aspect, soil and vegetation cover, and cities creating **Urban Heat Islands**.'
+                ]
+              },
+              {
+                step: 'Step 5 · The Five-Sphere Climate System',
+                bullets: [
+                  'Climate emerges from Sun-driven energy exchanges across five interacting spheres:',
+                  '**Atmosphere** (gaseous envelope) &harr; **Hydrosphere** (oceans, lakes) &harr; **Cryosphere** (ice & snow) &harr; **Lithosphere** (land surface) &harr; **Biosphere** (plants, animals, humans).',
+                  'Exchanges of heat, water, and carbon create **Feedback** loops that explain natural variability (**El Niño**) and long-term climate change.'
+                ]
+              },
+              {
+                step: 'Step 6 · Four Main Branches of Climatology',
+                bullets: [
+                  '**Physical Climatology:** Explains energy balance, radiation, heat transfer, and atmospheric processes.',
+                  '**Regional / Descriptive Climatology:** Maps and classifies climate zones (e.g., **Köppen system**) across scales.',
+                  '**Dynamic Climatology:** Examines large-scale atmospheric and oceanic motion and circulation.',
+                  '**Applied Climatology:** Applies climate data to farming, water management, energy, health, and urban design.'
+                ]
+              }
+            ],
+            indiaSpotlight: {
+              title: 'India Spotlight: Climate Controls in Action',
+              points: [
+                '**Mumbai vs. Delhi:** Mumbai’s coastal location keeps its annual temperature range narrow (maritime), whereas interior Delhi swings from winter chill to intense summer heat (continental).',
+                '**Shimla & Ooty:** Elevation (~2,200 m) drops temperatures by ~14 °C compared to nearby plains via the 6.5 °C/km lapse rate.',
+                '**Himalaya & Western Ghats:** The Himalaya blocks Siberian cold waves; the Western Ghats create lush windward coasts and a semi-arid Deccan rain-shadow.'
+              ]
+            },
+            quizzes: [
+              {
+                q: 'What is the World Meteorological Organization (WMO) standard period used to define a "climatic normal"?',
+                options: ['10 years (2011–2020)', '20 years (2001–2020)', '30 years (1991–2020)', '50 years (1971–2020)'],
+                answer: 2,
+                exp: 'The WMO defines climatic normals over 30 years or more; the current standard reference period is 1991–2020.'
+              },
+              {
+                q: 'The Greek root "klima" in Climatology literally refers to:',
+                options: ['Atmospheric moisture', 'Inclination of the Sun’s rays', 'Movement of planetary winds', 'Height above sea level'],
+                answer: 1,
+                exp: 'Climatology derives from Greek "klima" (inclination of the Sun’s rays) and "logos" (study).'
+              },
+              {
+                q: 'Why does Mumbai experience a much smaller annual temperature range than Delhi?',
+                options: ['Higher altitude above sea level', 'Presence of cold ocean currents', 'Maritime influence of slow-heating/cooling ocean water', 'Shielding by the Western Ghats from monsoons'],
+                answer: 2,
+                exp: 'Water heats and cools much more slowly than land, giving coastal Mumbai a maritime climate with a narrow annual range compared to continental Delhi.'
+              },
+              {
+                q: 'At the average environmental lapse rate (~6.5 °C/km), why are Shimla and Ooty cooler than plains at the same latitude?',
+                options: ['They lie in the rain-shadow zone', 'Air temperature drops with increasing altitude', 'They receive offshore winds year-round', 'They have lower insolation due to 23.5° tilt'],
+                answer: 1,
+                exp: 'Altitude is a primary climate control: temperature falls by roughly 6.5 °C per kilometer of elevation.'
+              },
+              {
+                q: 'Cold ocean currents help maintain coastal aridity in which pair of deserts?',
+                options: ['Thar and Sahara', 'Atacama and Namib', 'Gobi and Taklamakan', 'Kalahari and Arabian'],
+                answer: 1,
+                exp: 'Cold ocean currents chill coastal air and suppress convection, keeping coastal deserts like the Atacama and Namib dry.'
+              },
+              {
+                q: 'Which mountain barrier shields India from cold Central Asian air masses during winter?',
+                options: ['Western Ghats', 'Aravalli Range', 'The Himalaya', 'Satpura Range'],
+                answer: 2,
+                exp: 'The Himalaya acts as a massive climatic barrier blocking frigid Central Asian air from entering the Indian subcontinent.'
+              },
+              {
+                q: 'Which component of the five-sphere climate system encompasses glaciers, sea ice, and snow cover?',
+                options: ['Lithosphere', 'Hydrosphere', 'Cryosphere', 'Biosphere'],
+                answer: 2,
+                exp: 'The Cryosphere covers all frozen water (ice and snow) in the Earth’s climate system.'
+              },
+              {
+                q: 'Which branch of climatology focuses on using climate data for agriculture, water management, health, and urban design?',
+                options: ['Dynamic Climatology', 'Regional Climatology', 'Physical Climatology', 'Applied Climatology'],
+                answer: 3,
+                exp: 'Applied climatology translates climate data and analysis into practical solutions for farming, water, energy, health, and cities.'
+              }
+            ],
+            assignments: [
+              { id: 'q1', marks: '2 Marks', prompt: 'Distinguish between Weather and Climate with one Indian example for each.' },
+              { id: 'q2', marks: '5 Marks', prompt: 'Explain how Land–Water Distribution and Mountain Barriers shape India’s climate (use Mumbai, Delhi, Himalaya, and Western Ghats).' },
+              { id: 'q3', marks: '10 Marks', prompt: 'Describe the 5-component Climate System and the 4 main branches of Climatology, highlighting how energy exchanges create feedbacks like El Niño.' },
+              { id: 'q4', marks: 'Seminar Prep', prompt: 'Prepare 3 talking points on how Applied Climatology can mitigate Urban Heat Islands in Indian cities.' }
+            ]
+          },
+          { id: '1.2', title: '1.2 Composition & Structure of Atmosphere', populated: false, subtitle: 'Gases, aerosols, thermal & compositional layers (Troposphere to Exosphere)' },
+          { id: '1.3', title: '1.3 Insolation & Heat Budget of the Earth', populated: false, subtitle: 'Solar constant, albedo, shortwave/longwave radiation balance' },
+          { id: '1.4', title: '1.4 Factors Affecting Temperature', populated: false, subtitle: 'Latitude, altitude, continentality, currents, slope & cloud cover' },
+          { id: '1.5', title: '1.5 Horizontal & Vertical Temperature Distribution', populated: false, subtitle: 'Lapse rates, isotherms, thermal equator' },
+          { id: '1.6', title: '1.6 Inversion of Temperature, Heat Waves & Drought', populated: false, subtitle: 'Radiation/subsidence inversions, Indian heatwave & drought criteria' },
+          { id: '1.7', title: '1.7 World Temperature Patterns: July & January', populated: false, subtitle: 'Seasonal isotherm shifts across hemispheres' }
+        ]
+      },
+      {
+        id: 'unit2',
+        code: 'Unit II',
+        title: 'Pressure, Winds & Precipitation',
+        hours: 12,
+        co: 'CO12',
+        coText: 'Assess the atmospheric pressure belts system, different types of clouds, humidity, monsoon of India and global wind system.',
+        topics: [
+          { id: '2.1', title: '2.1 Atmospheric Pressure Belts of the World', populated: false, subtitle: 'Equatorial low, subtropical highs, subpolar lows, polar highs' },
+          { id: '2.2', title: '2.2 Planetary & Local Winds', populated: false, subtitle: 'Trades, westerlies, polar easterlies, land/sea & mountain/valley breezes' },
+          { id: '2.3', title: '2.3 Monsoons & Jet Streams', populated: false, subtitle: 'Indian monsoon mechanism, ITCZ shift, subtropical & tropical easterly jets' },
+          { id: '2.4', title: '2.4 Clouds', populated: false, subtitle: 'Classification by altitude and form (Cirrus, Cumulus, Stratus, Nimbus)' },
+          { id: '2.5', title: '2.5 Humidity', populated: false, subtitle: 'Absolute, specific, and relative humidity; dew point & condensation' },
+          { id: '2.6', title: '2.6 Precipitation: Types & Distribution', populated: false, subtitle: 'Convectional, orographic, cyclonic rainfall & global belts' }
+        ]
+      },
+      {
+        id: 'unit3',
+        code: 'Unit III',
+        title: 'Air Masses, Cyclones & World Climate',
+        hours: 12,
+        co: 'CO13',
+        coText: 'Explore the basic understanding of cyclones, world climate, and types of precipitation, global warming.',
+        topics: [
+          { id: '3.1', title: '3.1 Air Masses', populated: false, subtitle: 'Source regions, classification (cP, mP, cT, mT) and modification' },
+          { id: '3.2', title: '3.2 Extreme Weather: Temperate & Tropical Cyclones', populated: false, subtitle: 'Frontogenesis vs. warm-core cyclone structure, tracks & impacts' },
+          { id: '3.3', title: '3.3 Köppen’s & Thornthwaite’s Climate Classifications', populated: false, subtitle: 'Empirical vs. moisture-index schemes and global distribution' }
+        ]
+      },
+      {
+        id: 'unit4',
+        code: 'Unit IV',
+        title: 'Hydrosphere: Intro to Oceanography',
+        hours: 12,
+        co: 'CO14',
+        coText: 'Interpret about the configuration of ocean floor of the world, ocean temperature, salinity and movements of oceanic currents.',
+        topics: [
+          { id: '4.1', title: '4.1 Temperature, Density & Salinity of Ocean Water', populated: false, subtitle: 'Thermocline, halocline, pycnocline & vertical/latitudinal profiles' },
+          { id: '4.2', title: '4.2 Oceanic Relief: Atlantic, Indian & Pacific', populated: false, subtitle: 'Continental shelf, slope, abyssal plain, ridges & trenches' },
+          { id: '4.3', title: '4.3 Ocean Movements: Waves, Currents & Sea Level', populated: false, subtitle: 'Gyres, warm/cold currents, eustatic & isostatic sea-level changes' },
+          { id: '4.4', title: '4.4 Tides & Ebb', populated: false, subtitle: 'Gravitational pull, spring & neap tides, tidal theories' }
+        ]
+      },
+      {
+        id: 'unit5',
+        code: 'Unit V',
+        title: 'Ocean Deposits, Reefs & Geopolitics',
+        hours: 12,
+        co: 'CO15',
+        coText: 'Assess the importance of geostrategic views of oceans and Antarctica.',
+        topics: [
+          { id: '5.1', title: '5.1 Ocean Deposits', populated: false, subtitle: 'Terrigenous, pelagic (oozes), and red clay distributions' },
+          { id: '5.2', title: '5.2 Coral Reefs', populated: false, subtitle: 'Fringing, barrier, atoll; Darwin’s subsidence theory & bleaching' },
+          { id: '5.3', title: '5.3 Geostrategic Significance of Oceans & Antarctica', populated: false, subtitle: 'UNCLOS, Indian Ocean choke points, Antarctic Treaty & India’s stations' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    const state = {
+      unitId: 'unit1',
+      topicId: '1.1',
+      activeTab: 'notes',
+      darkMode: false,
+      lectureMode: false,
+      studiedTopics: new Set(),
+      quizAnswers: {}, // { qIndex: selectedOption }
+      gameSorterIndex: 0,
+      gameSorterScore: 0,
+      gameSorterStreak: 0,
+      gameSorterDone: false,
+      sphereMatches: {},
+      selectedSphere: 'atmosphere',
+      selectedControl: 'altitude',
+      flashcardIndex: 0,
+      flashcardFlipped: false,
+      glossaryFilter: ''
+    };
+
+    try {
+      const saved = localStorage.getItem('cgeo201_studied');
+      if (saved) JSON.parse(saved).forEach(id => state.studiedTopics.add(id));
+    } catch (e) {}
+
+    function allTopicsFlat() {
+      const list = [];
+      UNITS.forEach(u => u.topics.forEach(t => list.push({ unit: u, topic: t })));
+      return list;
+    }
+
+    function currentEntry() {
+      const unit = UNITS.find(u => u.id === state.unitId) || UNITS[0];
+      const topic = unit.topics.find(t => t.id === state.topicId) || unit.topics[0];
+      return { unit, topic };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    // Highlight bolded glossary terms in notes
+    function formatNoteText(raw) {
+      const termMap = new Map(GLOSSARY_1_1.map(g => [g.term.toLowerCase(), g.term]));
+      let out = raw.replace(/\*\*(.+?)\*\*/g, (_, inner) => {
+        const key = inner.toLowerCase();
+        if (termMap.has(key)) {
+          return `<span class="glossary-term" onclick="openPopover(event, '${termMap.get(key).replace(/'/g, "\\'")}')">${inner}</span>`;
+        }
+        return `<strong class="font-bold">${inner}</strong>`;
+      });
+      return out.replace(/\*(.+?)\*/g, '<em>$1</em>');
+    }
+
+    // =========================================================================
+    // RENDER SYLLABUS SIDEBAR & PROGRESS
+    // =========================================================================
+    function renderSidebars() {
+      const html = UNITS.map(u => {
+        const isCurrentUnit = u.id === state.unitId;
+        const topicsHtml = u.topics.map(t => {
+          const active = t.id === state.topicId;
+          const studied = state.studiedTopics.has(t.id);
+          return `
+            <button type="button" onclick="selectTopic('${u.id}', '${t.id}')"
+              class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 transition ${
+                active
+                  ? 'bg-teal-600/15 text-teal-700 dark:text-teal-300 font-semibold border border-teal-500/40'
+                  : 'hover:bg-slate-200/50 dark:hover:bg-slate-700/40 text-muted'
+              }">
+              <span class="truncate">${t.title}</span>
+              <span class="shrink-0 flex items-center gap-1">
+                ${t.populated ? '<span class="w-1.5 h-1.5 rounded-full bg-teal-500" title="Notes Loaded"></span>' : ''}
+                ${studied ? '<i data-lucide="check" class="w-3.5 h-3.5 text-teal-600"></i>' : ''}
+              </span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="rounded-xl border p-2 ${isCurrentUnit ? 'muted-surface' : 'border-transparent'}">
+            <button type="button" onclick="selectTopic('${u.id}', '${u.topics[0].id}')"
+              class="w-full flex items-center justify-between px-1.5 py-1 text-left">
+              <div>
+                <div class="text-xs font-bold">${u.code}: ${u.title}</div>
+                <div class="text-[11px] text-muted">${u.hours} Hrs &bull; ${u.co}</div>
+              </div>
+              <span class="px-2 py-0.5 text-[10px] font-bold rounded-full accent-teal-bg text-teal-700 dark:text-teal-300">${u.co}</span>
+            </button>
+            <div class="mt-1.5 space-y-0.5 pl-1 ${isCurrentUnit ? '' : 'hidden'}">
+              ${topicsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('desktop-syllabus-nav').innerHTML = html;
+      document.getElementById('mobile-syllabus-nav').innerHTML = html;
+
+      const total = allTopicsFlat().length;
+      const done = state.studiedTopics.size;
+      const pct = Math.max(4, Math.round((done / total) * 100));
+      document.getElementById('course-progress-bar').style.width = `${pct}%`;
+      document.getElementById('sidebar-progress-text').textContent = `${done} / ${total} Topics`;
+    }
+
+    // =========================================================================
+    // RENDER HEADER, TABS & FOOTER
+    // =========================================================================
+    function renderHeaderAndNav() {
+      const { unit, topic } = currentEntry();
+      document.getElementById('topic-breadcrumb').textContent = `${unit.code}: ${unit.title} (${unit.hours} Hours)  ›  ${topic.title}`;
+      document.getElementById('topic-co-badge').textContent = unit.co;
+      document.getElementById('topic-title').textContent = topic.title;
+      document.getElementById('topic-subtitle').textContent = topic.subtitle;
+
+      const studied = state.studiedTopics.has(topic.id);
+      const completeBtn = document.getElementById('mark-complete-btn');
+      document.getElementById('mark-complete-label').textContent = studied ? 'Studied' : 'Mark Studied';
+      completeBtn.classList.toggle('bg-teal-600', studied);
+      completeBtn.classList.toggle('text-white', studied);
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === state.activeTab;
+        btn.className = `tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg flex items-center gap-1.5 transition ${
+          isActive
+            ? 'bg-teal-600 text-white shadow-xs'
+            : 'text-muted hover:bg-slate-200/60 dark:hover:bg-slate-700/50'
+        }`;
+      });
+
+      const flat = allTopicsFlat();
+      const idx = flat.findIndex(e => e.topic.id === topic.id);
+      document.getElementById('prev-topic-btn').disabled = idx <= 0;
+      document.getElementById('next-topic-btn').disabled = idx >= flat.length - 1;
+    }
+
+    // =========================================================================
+    // TAB RENDERERS
+    // =========================================================================
+    function renderActiveTab() {
+      const { unit, topic } = currentEntry();
+      const panel = document.getElementById('tab-panel');
+
+      if (!topic.populated) {
+        panel.innerHTML = `
+          <div class="surface-card rounded-xl p-6 sm:p-8 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl accent-teal-bg text-teal-700 dark:text-teal-300 mx-auto flex items-center justify-center">
+              <i data-lucide="notebook-pen" class="w-6 h-6"></i>
+            </div>
+            <h2 class="text-lg font-bold">${topic.title}</h2>
+            <p class="text-sm text-muted max-w-lg mx-auto">
+              <strong>Course Outcome (${unit.co}):</strong> ${unit.coText}
+            </p>
+            <div class="inline-block px-3 py-1.5 rounded-lg muted-surface text-xs font-medium text-muted">
+              Syllabus Slot Ready &bull; Attach your notebook notes for ${topic.id} to populate Notes, Diagrams, Games &amp; Quizzes
+            </div>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      if (state.activeTab === 'notes') panel.innerHTML = renderNotesTab(unit, topic);
+      else if (state.activeTab === 'diagrams') panel.innerHTML = renderDiagramsTab();
+      else if (state.activeTab === 'lab') panel.innerHTML = renderLabTab();
+      else if (state.activeTab === 'quizzes') panel.innerHTML = renderQuizzesTab(topic);
+      else if (state.activeTab === 'assignments') panel.innerHTML = renderAssignmentsTab(topic);
+      else if (state.activeTab === 'glossary') panel.innerHTML = renderGlossaryTab();
+
+      lucide.createIcons();
+
+      // Post-render hooks for interactive widgets
+      if (state.activeTab === 'lab') {
+        updateLapseCalc();
+        renderTempRangeChart();
+      }
+    }
+
+    function renderNotesTab(unit, topic) {
+      const coCard = `
+        <div class="rounded-xl p-4 accent-teal-bg border border-teal-500/30">
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-teal-800 dark:text-teal-200 mb-1">
+            <i data-lucide="target" class="w-4 h-4"></i>
+            <span>${unit.co} Learning Outcome</span>
+          </div>
+          <p class="text-xs sm:text-sm">${unit.coText}</p>
+          <p class="text-[11px] text-muted mt-1.5">Tip: Tap any <span class="glossary-term">teal-underlined term</span> to view its instant definition.</p>
+        </div>
+      `;
+
+      const sectionsHtml = topic.notes.map((sec, idx) => {
+        const tableHtml = sec.table ? `
+          <div class="overflow-x-auto my-3 rounded-lg border" style="border-color: var(--border-color);">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead class="muted-surface font-bold">
+                <tr>${sec.table.headers.map(h => `<th class="px-3 py-2">${h}</th>`).join('')}</tr>
+              </thead>
+              <tbody class="divide-y" style="border-color: var(--border-color);">
+                ${sec.table.rows.map(r => `<tr>${r.map((c, i) => `<td class="px-3 py-2 ${i === 0 ? 'font-semibold' : ''}">${c}</td>`).join('')}</tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        ` : '';
+
+        const bulletsHtml = `
+          <ul class="space-y-2 text-sm leading-relaxed">
+            ${sec.bullets.map(b => `
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-teal-600 mt-2 shrink-0"></span>
+                <span>${formatNoteText(b)}</span>
+              </li>
+            `).join('')}
+          </ul>
+        `;
+
+        // Embed compact inline diagram preview right after Step 5 (Climate System)
+        const inlinePreview = idx === 4 ? `
+          <div class="mt-4 p-3.5 rounded-xl muted-surface flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <svg viewBox="0 0 120 80" class="w-24 h-16 shrink-0 rounded-lg bg-white dark:bg-slate-900 p-1 border" style="border-color: var(--border-color);">
+                <circle cx="60" cy="40" r="14" fill="#f59e0b" opacity="0.9"/>
+                <text x="60" y="43" text-anchor="middle" font-size="7" font-weight="bold" fill="#fff">SUN</text>
+                <circle cx="22" cy="20" r="10" fill="#0ea5e9" opacity="0.85"/><text x="22" y="22" text-anchor="middle" font-size="5" fill="#fff">Atm</text>
+                <circle cx="98" cy="20" r="10" fill="#0f4c81" opacity="0.85"/><text x="98" y="22" text-anchor="middle" font-size="5" fill="#fff">Hyd</text>
+                <circle cx="22" cy="62" r="10" fill="#06b6d4" opacity="0.85"/><text x="22" y="64" text-anchor="middle" font-size="5" fill="#fff">Cryo</text>
+                <circle cx="98" cy="62" r="10" fill="#b45309" opacity="0.85"/><text x="98" y="64" text-anchor="middle" font-size="5" fill="#fff">Lith</text>
+                <line x1="31" y1="25" x2="47" y2="34" stroke="#64748b" stroke-width="1.2"/>
+                <line x1="89" y1="25" x2="73" y2="34" stroke="#64748b" stroke-width="1.2"/>
+                <line x1="31" y1="56" x2="47" y2="46" stroke="#64748b" stroke-width="1.2"/>
+                <line x1="89" y1="56" x2="73" y2="46" stroke="#64748b" stroke-width="1.2"/>
+              </svg>
+              <div>
+                <div class="text-xs font-bold">Inline Reference: 5-Sphere Climate System &amp; Controls</div>
+                <div class="text-xs text-muted">Inspect interactive energy flows, feedbacks, and India relief schematics.</div>
+              </div>
+            </div>
+            <button type="button" onclick="switchTab('diagrams')"
+              class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-teal-600 text-white hover:bg-teal-700 shrink-0 transition">
+              Open in Diagrams &amp; Maps &rarr;
+            </button>
+          </div>
+        ` : '';
+
+        return `
+          <div class="surface-card rounded-xl p-4 sm:p-5 shadow-xs">
+            <h2 class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 mb-3 flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md text-xs font-bold text-white" style="background-color:#0f4c81;">${idx + 1}</span>
+              <span>${sec.step.replace(/^Step \d+ · /, '')}</span>
+            </h2>
+            ${tableHtml}
+            ${bulletsHtml}
+            ${inlinePreview}
+          </div>
+        `;
+      }).join('');
+
+      const spotlightHtml = `
+        <div class="rounded-xl p-4 sm:p-5 accent-amber-bg border border-amber-500/30">
+          <div class="flex items-center gap-2 font-bold text-sm text-amber-900 dark:text-amber-200 mb-2">
+            <i data-lucide="map-pin" class="w-4 h-4"></i>
+            <span>${topic.indiaSpotlight.title}</span>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm">
+            ${topic.indiaSpotlight.points.map(p => `<li class="flex items-start gap-2"><span class="font-bold text-amber-700 dark:text-amber-300">&bull;</span><span>${formatNoteText(p)}</span></li>`).join('')}
+          </ul>
+        </div>
+      `;
+
+      return coCard + sectionsHtml + spotlightHtml;
+    }
+
+    // =========================================================================
+    // TAB 2: DIAGRAMS & MAPS
+    // =========================================================================
+    const SPHERE_DETAILS = {
+      atmosphere: { title: 'Atmosphere (Gaseous Envelope)', desc: 'Thin layer of gases where weather occurs. Exchanges heat, moisture, and greenhouse gases with oceans and land.' },
+      hydrosphere: { title: 'Hydrosphere (Oceans & Lakes)', desc: 'Stores vast solar heat and moisture; drives maritime climates (Mumbai) and ocean-atmosphere feedbacks like El Niño.' },
+      cryosphere: { title: 'Cryosphere (Ice & Snow)', desc: 'Glaciers, sea ice, and snowfields reflect incoming solar radiation (high albedo), amplifying polar cooling or warming.' },
+      lithosphere: { title: 'Lithosphere (Land & Relief)', desc: 'Continents heat/cool faster than water (Delhi) and mountain barriers (Himalaya, Western Ghats) redirect winds and rain.' },
+      biosphere: { title: 'Biosphere (Living Systems)', desc: 'Plants, animals, and humans exchange carbon and moisture (evapotranspiration) and alter local climates via land use & cities.' }
+    };
+
+    const CONTROL_DETAILS = {
+      altitude: {
+        title: 'Altitude & Environmental Lapse Rate (~6.5 °C / km)',
+        desc: 'Higher elevations have thinner air and lower temperatures. Shimla (~2,200 m) and Ooty (~2,240 m) stay ~14 °C cooler than plains at the same latitude.'
+      },
+      barriers: {
+        title: 'Mountain Barriers & Rain-Shadow Effect',
+        desc: 'The Himalaya blocks freezing Central Asian winds in winter. Moist monsoon winds rise over the Western Ghats, dropping heavy rain on the coast and leaving a dry rain-shadow over the Deccan Plateau.'
+      },
+      maritime: {
+        title: 'Land–Water Contrast (Mumbai vs. Delhi)',
+        desc: 'Oceans warm and cool slowly, giving coastal Mumbai a small annual temperature range. Interior Delhi heats and cools rapidly, producing a wide continental range.'
+      },
+      latitude: {
+        title: 'Latitude & 23.5° Axial Tilt',
+        desc: 'Controls Sun angle and day length (insolation), creating seasonal shifts and the temperature gradient from Torrid to Temperate and Frigid zones.'
+      }
+    };
+
+    function renderDiagramsTab() {
+      const sp = SPHERE_DETAILS[state.selectedSphere];
+      const ct = CONTROL_DETAILS[state.selectedControl];
+
+      return `
+        <div class="surface-card rounded-xl p-4 sm:p-5 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-bold text-base">1. Interactive 5-Sphere Climate System</h2>
+              <p class="text-xs text-muted">Click any sphere to inspect its role and feedback links.</p>
+            </div>
+            <span class="px-2.5 py-1 text-xs font-semibold rounded-full accent-teal-bg text-teal-700 dark:text-teal-300">Sun-Driven System</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-center">
+            <div class="md:col-span-3 muted-surface rounded-xl p-3">
+              <svg viewBox="0 0 460 270" class="w-full h-auto">
+                <!-- Connecting Feedback Lines -->
+                <line x1="230" y1="135" x2="230" y2="45" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
+                <line x1="230" y1="135" x2="90" y2="95" stroke="#0ea5e9" stroke-width="2"/>
+                <line x1="230" y1="135" x2="370" y2="95" stroke="#0f4c81" stroke-width="2"/>
+                <line x1="230" y1="135" x2="115" y2="220" stroke="#06b6d4" stroke-width="2"/>
+                <line x1="230" y1="135" x2="345" y2="220" stroke="#b45309" stroke-width="2"/>
+                <line x1="90" y1="95" x2="370" y2="95" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <line x1="115" y1="220" x2="345" y2="220" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+                <!-- Sun -->
+                <circle cx="230" cy="40" r="24" fill="#f59e0b"/>
+                <text x="230" y="44" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">SUN</text>
+
+                <!-- Center: Biosphere / Feedbacks -->
+                <g onclick="selectSphere('biosphere')" class="cursor-pointer">
+                  <circle cx="230" cy="135" r="36" fill="${state.selectedSphere === 'biosphere' ? '#0d9488' : '#16a34a'}" stroke="#fff" stroke-width="2.5"/>
+                  <text x="230" y="132" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff">BIOSPHERE</text>
+                  <text x="230" y="146" text-anchor="middle" font-size="8.5" fill="#e2e8f0">&amp; Feedbacks</text>
+                </g>
+
+                <!-- Atmosphere -->
+                <g onclick="selectSphere('atmosphere')" class="cursor-pointer">
+                  <circle cx="90" cy="95" r="34" fill="${state.selectedSphere === 'atmosphere' ? '#0d9488' : '#0284c7'}" stroke="#fff" stroke-width="2.5"/>
+                  <text x="90" y="98" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">ATMOSPHERE</text>
+                </g>
+
+                <!-- Hydrosphere -->
+                <g onclick="selectSphere('hydrosphere')" class="cursor-pointer">
+                  <circle cx="370" cy="95" r="34" fill="${state.selectedSphere === 'hydrosphere' ? '#0d9488' : '#0f4c81'}" stroke="#fff" stroke-width="2.5"/>
+                  <text x="370" y="98" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">HYDROSPHERE</text>
+                </g>
+
+                <!-- Cryosphere -->
+                <g onclick="selectSphere('cryosphere')" class="cursor-pointer">
+                  <circle cx="115" cy="220" r="34" fill="${state.selectedSphere === 'cryosphere' ? '#0d9488' : '#0891b2'}" stroke="#fff" stroke-width="2.5"/>
+                  <text x="115" y="223" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">CRYOSPHERE</text>
+                </g>
+
+                <!-- Lithosphere -->
+                <g onclick="selectSphere('lithosphere')" class="cursor-pointer">
+                  <circle cx="345" cy="220" r="34" fill="${state.selectedSphere === 'lithosphere' ? '#0d9488' : '#b45309'}" stroke="#fff" stroke-width="2.5"/>
+                  <text x="345" y="223" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">LITHOSPHERE</text>
+                </g>
+              </svg>
+            </div>
+            <div class="md:col-span-2 space-y-3">
+              <div class="p-4 rounded-xl accent-teal-bg border border-teal-500/30">
+                <div class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300 mb-1">Selected Sphere</div>
+                <h3 class="font-bold text-sm mb-1">${sp.title}</h3>
+                <p class="text-xs sm:text-sm leading-relaxed">${sp.desc}</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${Object.keys(SPHERE_DETAILS).map(k => `
+                  <button type="button" onclick="selectSphere('${k}')"
+                    class="px-2.5 py-1 text-xs font-semibold rounded-lg capitalize transition ${
+                      state.selectedSphere === k ? 'bg-teal-600 text-white' : 'muted-surface hover:border-teal-500'
+                    }">${k}</button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-xl p-4 sm:p-5 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-bold text-base">2. Controls of Climate: Indian Relief &amp; Land–Sea Schematic</h2>
+              <p class="text-xs text-muted">Toggle a climate control to highlight its mechanism.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${[
+                ['altitude', 'Altitude (6.5°C/km)'],
+                ['barriers', 'Mountain Barriers'],
+                ['maritime', 'Land–Water Contrast'],
+                ['latitude', 'Latitude & Tilt']
+              ].map(([id, label]) => `
+                <button type="button" onclick="selectControl('${id}')"
+                  class="px-2.5 py-1 text-xs font-semibold rounded-lg transition ${
+                    state.selectedControl === id ? 'bg-teal-600 text-white' : 'muted-surface hover:border-teal-500'
+                  }">${label}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="muted-surface rounded-xl p-3">
+            <svg viewBox="0 0 600 220" class="w-full h-auto">
+              <!-- Sky & Sun -->
+              <rect x="0" y="0" width="600" height="220" rx="10" fill="#e0f2fe" opacity="0.45"/>
+              <circle cx="545" cy="40" r="22" fill="#f59e0b" opacity="${state.selectedControl === 'latitude' ? '1' : '0.5'}"/>
+              <text x="545" y="72" text-anchor="middle" font-size="9" font-weight="bold" fill="#b45309">23.5° Tilt</text>
+
+              <!-- Arabian Sea (Maritime Mumbai) -->
+              <rect x="0" y="175" width="165" height="45" fill="#0f4c81" opacity="${state.selectedControl === 'maritime' ? '0.95' : '0.7'}"/>
+              <text x="82" y="198" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Arabian Sea</text>
+              <circle cx="155" cy="172" r="5" fill="#0d9488"/>
+              <text x="125" y="162" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f4c81">Mumbai (Maritime)</text>
+
+              <!-- Western Ghats & Orographic Lift -->
+              <polygon points="165,175 235,85 280,150 450,150 450,175" fill="#64748b" opacity="${state.selectedControl === 'barriers' ? '0.95' : '0.65'}"/>
+              <polygon points="165,175 235,85 265,150 165,175" fill="#0d9488" opacity="0.55"/>
+              <text x="235" y="75" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">Western Ghats / Hill Station</text>
+              <text x="355" y="142" text-anchor="middle" font-size="10" font-weight="bold" fill="#b45309">Deccan Rain-Shadow (Dry)</text>
+
+              <!-- Moisture Arrows & Rain -->
+              <path d="M 60 140 Q 140 135 205 95" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="5 3"/>
+              <text x="115" y="122" font-size="9.5" font-weight="bold" fill="#0369a1">Onshore Moist Wind</text>
+              <line x1="190" y1="108" x2="185" y2="128" stroke="#0284c7" stroke-width="2"/>
+              <line x1="202" y1="102" x2="197" y2="124" stroke="#0284c7" stroke-width="2"/>
+
+              <!-- Interior Plains (Delhi) -->
+              <rect x="450" y="150" width="150" height="70" fill="#d97706" opacity="${state.selectedControl === 'maritime' ? '0.45' : '0.25'}"/>
+              <circle cx="515" cy="150" r="5" fill="#dc2626"/>
+              <text x="515" y="138" text-anchor="middle" font-size="10" font-weight="bold" fill="#991b1b">Delhi (Continental)</text>
+
+              <!-- Altitude callout -->
+              <line x1="235" y1="85" x2="235" y2="175" stroke="#0f172a" stroke-width="1" stroke-dasharray="3 3"/>
+              <text x="242" y="125" font-size="9" font-weight="bold" fill="#fff">-6.5°C / km</text>
+            </svg>
+          </div>
+
+          <div class="p-3.5 rounded-xl accent-teal-bg border border-teal-500/30">
+            <h3 class="font-bold text-sm mb-1">${ct.title}</h3>
+            <p class="text-xs sm:text-sm">${ct.desc}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 3: LAB & GAMES (Simulators & Mini-Games)
+    // =========================================================================
+    const SORTER_ITEMS = [
+      { text: 'A severe heatwave over Delhi this week', type: 'Weather', why: 'Short-term atmospheric state (hours to days).' },
+      { text: 'WMO 30-year average temperature for 1991–2020', type: 'Climate', why: 'Standard 30-year climatic normal studied in Climatology.' },
+      { text: 'Shimla being ~14 °C cooler than nearby plains', type: 'Climate', why: 'Long-term altitude control via the 6.5 °C/km lapse rate.' },
+      { text: 'Afternoon thunderstorm & hail in Jaipur today', type: 'Weather', why: 'Localized, day-to-day atmospheric event.' },
+      { text: 'Mumbai’s narrow annual temperature range', type: 'Climate', why: 'Persistent maritime climate control.' },
+      { text: 'Heavy rain on Western Ghats windward slope every monsoon', type: 'Climate', why: 'Seasonal orographic pattern over decades.' }
+    ];
+
+    const SPHERE_MATCH_QUESTIONS = [
+      { clue: 'High-albedo snow & glaciers reflecting sunlight', answer: 'Cryosphere' },
+      { clue: 'Slow ocean warming moderating Mumbai’s coast', answer: 'Hydrosphere' },
+      { clue: 'Himalaya blocking cold Central Asian winds', answer: 'Lithosphere' },
+      { clue: 'Plants & cities altering moisture and heat islands', answer: 'Biosphere' }
+    ];
+
+    function renderLabTab() {
+      const item = SORTER_ITEMS[state.gameSorterIndex];
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Simulator 1: Altitude & Lapse Rate Calculator -->
+          <div class="surface-card rounded-xl p-4 sm:p-5 shadow-xs space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-bold text-base flex items-center gap-2">
+                <i data-lucide="calculator" class="w-4 h-4 text-teal-600"></i>
+                <span>Simulator 1: Altitude &amp; Lapse Rate</span>
+              </h2>
+              <span class="text-xs font-semibold text-muted">6.5 °C / km</span>
+            </div>
+            <p class="text-xs text-muted">Test how elevation cools air from sea-level plains to Indian hill stations.</p>
+
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="setElevationPreset(2200, 'Shimla')" class="px-2.5 py-1 text-xs font-semibold rounded-lg muted-surface hover:border-teal-500">Shimla (2,200 m)</button>
+              <button type="button" onclick="setElevationPreset(2240, 'Ooty')" class="px-2.5 py-1 text-xs font-semibold rounded-lg muted-surface hover:border-teal-500">Ooty (2,240 m)</button>
+              <button type="button" onclick="setElevationPreset(3500, 'Leh')" class="px-2.5 py-1 text-xs font-semibold rounded-lg muted-surface hover:border-teal-500">Leh (3,500 m)</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Base Plains Temp (°C)</label>
+                <input id="sim-base-temp" type="number" value="35" min="-10" max="50" oninput="updateLapseCalc()"
+                  class="w-full px-3 py-1.5 text-sm rounded-lg muted-surface" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Elevation (meters)</label>
+                <input id="sim-elev" type="number" value="2200" min="0" max="8848" step="100" oninput="updateLapseCalc()"
+                  class="w-full px-3 py-1.5 text-sm rounded-lg muted-surface" />
+              </div>
+            </div>
+
+            <input id="sim-elev-slider" type="range" min="0" max="6000" step="100" value="2200"
+              oninput="document.getElementById('sim-elev').value=this.value; updateLapseCalc();"
+              class="w-full accent-teal-600" />
+
+            <div class="p-3.5 rounded-xl accent-teal-bg border border-teal-500/30 flex items-center justify-between">
+              <div>
+                <div class="text-xs text-muted">Estimated Hill Temperature</div>
+                <div id="sim-result-temp" class="text-2xl font-extrabold text-teal-700 dark:text-teal-300">20.7 °C</div>
+              </div>
+              <div class="text-right">
+                <div class="text-xs text-muted">Temperature Drop</div>
+                <div id="sim-result-drop" class="text-sm font-bold">-14.3 °C</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulator 2: Maritime vs Continental Range -->
+          <div class="surface-card rounded-xl p-4 sm:p-5 shadow-xs space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-bold text-base flex items-center gap-2">
+                <i data-lucide="waves" class="w-4 h-4 text-teal-600"></i>
+                <span>Simulator 2: Maritime vs. Continental</span>
+              </h2>
+              <span class="text-xs font-semibold text-muted">Mumbai vs. Delhi</span>
+            </div>
+            <p class="text-xs text-muted">Adjust distance from the ocean to see how land–water contrast widens the annual temperature range.</p>
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span>Coastal (Mumbai)</span>
+                <span id="dist-label" class="text-teal-600">0 km (Maritime)</span>
+                <span>Interior (Delhi)</span>
+              </div>
+              <input id="sim-coast-dist" type="range" min="0" max="100" value="0" oninput="renderTempRangeChart()" class="w-full accent-teal-600" />
+            </div>
+            <div id="temp-range-chart" class="muted-surface rounded-xl p-3"></div>
+          </div>
+        </div>
+
+        <!-- Mini-Games Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Mini-Game 1: Weather vs Climate Sorter -->
+          <div class="surface-card rounded-xl p-4 sm:p-5 shadow-xs space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-bold text-base flex items-center gap-2">
+                <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i>
+                <span>Mini-Game 1: Weather or Climate?</span>
+              </h2>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full accent-teal-bg text-teal-700 dark:text-teal-300">
+                Score: ${state.gameSorterScore}/${SORTER_ITEMS.length} &bull; Streak: ${state.gameSorterStreak}
+              </span>
+            </div>
+
+            ${state.gameSorterDone ? `
+              <div class="p-4 rounded-xl accent-teal-bg text-center space-y-2">
+                <div class="font-bold text-base">Round Complete! You scored ${state.gameSorterScore} / ${SORTER_ITEMS.length}</div>
+                <button type="button" onclick="resetSorterGame()" class="px-4 py-1.5 text-xs font-bold rounded-lg bg-teal-600 text-white">Play Again</button>
+              </div>
+            ` : `
+              <div class="p-4 rounded-xl muted-surface text-center space-y-3">
+                <div class="text-[11px] font-semibold text-muted uppercase">Card ${state.gameSorterIndex + 1} of ${SORTER_ITEMS.length}</div>
+                <div class="font-bold text-sm sm:text-base">"${item.text}"</div>
+                <div class="flex justify-center gap-3 pt-1">
+                  <button type="button" onclick="answerSorter('Weather')" class="px-4 py-2 text-xs font-bold rounded-lg bg-sky-600 text-white hover:bg-sky-700">Weather (Short-Term)</button>
+                  <button type="button" onclick="answerSorter('Climate')" class="px-4 py-2 text-xs font-bold rounded-lg bg-teal-600 text-white hover:bg-teal-700">Climate (30+ Yrs)</button>
+                </div>
+              </div>
+            `}
+          </div>
+
+          <!-- Mini-Game 2: 5-Sphere Matcher -->
+          <div class="surface-card rounded-xl p-4 sm:p-5 shadow-xs space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-bold text-base flex items-center gap-2">
+                <i data-lucide="puzzle" class="w-4 h-4 text-teal-600"></i>
+                <span>Mini-Game 2: Match the Climate Sphere</span>
+              </h2>
+              <button type="button" onclick="state.sphereMatches={}; renderActiveTab();" class="text-xs font-semibold text-teal-600 hover:underline">Reset</button>
+            </div>
+            <div class="space-y-2">
+              ${SPHERE_MATCH_QUESTIONS.map((q, idx) => {
+                const chosen = state.sphereMatches[idx];
+                const isRight = chosen === q.answer;
+                return `
+                  <div class="p-2.5 rounded-lg muted-surface flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                    <span class="font-medium">${q.clue}</span>
+                    <select onchange="state.sphereMatches[${idx}]=this.value; renderActiveTab();"
+                      class="px-2 py-1 rounded-md surface-card font-semibold ${chosen ? (isRight ? 'border-teal-500 text-teal-600' : 'border-rose-500 text-rose-600') : ''}">
+                      <option value="">Select sphere...</option>
+                      ${['Atmosphere', 'Hydrosphere', 'Cryosphere', 'Lithosphere', 'Biosphere'].map(s =>
+                        `<option value="${s}" ${chosen === s ? 'selected' : ''}>${s}</option>`
+                      ).join('')}
+                    </select>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setElevationPreset(elev, name) {
+      document.getElementById('sim-elev').value = elev;
+      document.getElementById('sim-elev-slider').value = elev;
+      updateLapseCalc();
+      showToast(`Loaded ${name} elevation (${elev.toLocaleString()} m)`);
+    }
+
+    function updateLapseCalc() {
+      const baseEl = document.getElementById('sim-base-temp');
+      const elevEl = document.getElementById('sim-elev');
+      if (!baseEl || !elevEl) return;
+      const base = parseFloat(baseEl.value) || 0;
+      const elev = Math.max(0, parseFloat(elevEl.value) || 0);
+      const drop = (elev / 1000) * 6.5;
+      const result = base - drop;
+      document.getElementById('sim-result-temp').textContent = `${result.toFixed(1)} °C`;
+      document.getElementById('sim-result-drop').textContent = `-${drop.toFixed(1)} °C`;
+      document.getElementById('sim-elev-slider').value = Math.min(6000, elev);
+    }
+
+    function renderTempRangeChart() {
+      const slider = document.getElementById('sim-coast-dist');
+      const box = document.getElementById('temp-range-chart');
+      if (!slider || !box) return;
+      const ratio = parseFloat(slider.value) / 100;
+      const label = ratio < 0.25 ? 'Maritime (Coastal)' : ratio > 0.75 ? 'Continental (Interior)' : 'Transitional';
+      document.getElementById('dist-label').textContent = `${Math.round(ratio * 1200)} km (${label})`;
+
+      // Illustrative seasonal swing widening from coastal (narrow) to continental (wide)
+      const winter = (24 - ratio * 11).toFixed(1);
+      const summer = (31 + ratio * 10).toFixed(1);
+      const range = (summer - winter).toFixed(1);
+      const wPct = Math.round(((winter - 5) / 40) * 100);
+      const sPct = Math.round(((summer - 5) / 40) * 100);
+
+      box.innerHTML = `
+        <div class="space-y-2 text-xs">
+          <div class="flex justify-between font-bold">
+            <span>Winter Mean: ${winter} °C</span>
+            <span class="text-teal-600">Annual Range: ${range} °C</span>
+            <span>Summer Mean: ${summer} °C</span>
+          </div>
+          <div class="h-4 rounded-full bg-slate-200 dark:bg-slate-700 relative overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-200"
+              style="margin-left:${wPct}%; width:${Math.max(8, sPct - wPct)}%; background: linear-gradient(90deg, #0284c7, #f59e0b);"></div>
+          </div>
+          <p class="text-[11px] text-muted">${ratio < 0.3 ? 'Slow-heating ocean water buffers both summer highs and winter lows.' : 'Land heats and cools fast, creating stark seasonal extremes.'}</p>
+        </div>
+      `;
+    }
+
+    function answerSorter(choice) {
+      const item = SORTER_ITEMS[state.gameSorterIndex];
+      if (choice === item.type) {
+        state.gameSorterScore++;
+        state.gameSorterStreak++;
+        showToast(`Correct! ${item.why}`);
+      } else {
+        state.gameSorterStreak = 0;
+        showToast(`Not quite — it's ${item.type}: ${item.why}`);
+      }
+      if (state.gameSorterIndex + 1 >= SORTER_ITEMS.length) {
+        state.gameSorterDone = true;
+      } else {
+        state.gameSorterIndex++;
+      }
+      renderActiveTab();
+    }
+
+    function resetSorterGame() {
+      state.gameSorterIndex = 0;
+      state.gameSorterScore = 0;
+      state.gameSorterStreak = 0;
+      state.gameSorterDone = false;
+      renderActiveTab();
+    }
+
+    // =========================================================================
+    // TAB 4: QUIZZES
+    // =========================================================================
+    function renderQuizzesTab(topic) {
+      const qs = topic.quizzes;
+      const answeredCount = Object.keys(state.quizAnswers).length;
+      const score = qs.reduce((acc, q, i) => acc + (state.quizAnswers[i] === q.answer ? 1 : 0), 0);
+
+      return `
+        <div class="surface-card rounded-xl p-4 sm:p-5 shadow-xs flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-bold text-base">Self-Check Quiz: ${topic.title}</h2>
+            <p class="text-xs text-muted">Answered ${answeredCount} / ${qs.length} &bull; Current Score: <strong>${score}</strong></p>
+          </div>
+          <button type="button" onclick="state.quizAnswers={}; renderActiveTab();"
+            class="px-3 py-1.5 text-xs font-semibold rounded-lg muted-surface hover:border-teal-500">Reset Quiz</button>
+        </div>
+
+        <div class="space-y-3">
+          ${qs.map((q, qi) => {
+            const chosen = state.quizAnswers[qi];
+            const isAnswered = chosen !== undefined;
+            return `
+              <div class="surface-card rounded-xl p-4 shadow-xs space-y-2.5">
+                <div class="font-bold text-sm">Q${qi + 1}. ${q.q}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${q.options.map((opt, oi) => {
+                    let cls = 'muted-surface hover:border-teal-500';
+                    if (isAnswered) {
+                      if (oi === q.answer) cls = 'bg-teal-600/15 border-teal-500 text-teal-800 dark:text-teal-200 font-semibold';
+                      else if (oi === chosen) cls = 'bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-300';
+                    }
+                    return `
+                      <button type="button" onclick="state.quizAnswers[${qi}]=${oi}; renderActiveTab();"
+                        class="text-left px-3 py-2 text-xs sm:text-sm rounded-lg border transition ${cls}">
+                        ${String.fromCharCode(65 + oi)}. ${opt}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+                ${isAnswered ? `<div class="text-xs p-2.5 rounded-lg accent-teal-bg text-teal-900 dark:text-teal-100"><strong>Explanation:</strong> ${q.exp}</div>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 5: ASSIGNMENTS (Auto-save + Export/Print PDF + Copy)
+    // =========================================================================
+    function getAssignVal(key) {
+      try { return localStorage.getItem(`cgeo201_${key}`) || ''; } catch (e) { return ''; }
+    }
+    function setAssignVal(key, val) {
+      try { localStorage.setItem(`cgeo201_${key}`, val); } catch (e) {}
+      const wc = document.getElementById(`wc-${key}`);
+      if (wc) {
+        const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+        wc.textContent = `${words} words`;
+      }
+    }
+
+    function renderAssignmentsTab(topic) {
+      const sName = getAssignVal('student_name');
+      const sRoll = getAssignVal('student_roll');
+
+      return `
+        <div class="surface-card rounded-xl p-4 sm:p-5 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 no-print">
+            <div>
+              <h2 class="font-bold text-base">Tutorials, Assignments &amp; Seminar Workspace</h2>
+              <p class="text-xs text-muted">Answers auto-save in your browser. Export as PDF to submit to your instructor.</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="copyAssignmentText()" class="px-3 py-1.5 text-xs font-semibold rounded-lg muted-surface hover:border-teal-500 flex items-center gap-1.5">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i><span>Copy Answers</span>
+              </button>
+              <button type="button" onclick="window.print()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-teal-600 text-white hover:bg-teal-700 flex items-center gap-1.5">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i><span>Export / Print PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Student Name</label>
+              <input type="text" value="${sName.replace(/"/g, '&quot;')}" oninput="setAssignVal('student_name', this.value)"
+                placeholder="Enter your full name" class="w-full px-3 py-1.5 text-sm rounded-lg muted-surface" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Roll Number / Class</label>
+              <input type="text" value="${sRoll.replace(/"/g, '&quot;')}" oninput="setAssignVal('student_roll', this.value)"
+                placeholder="e.g., BA-GEO-2026-042" class="w-full px-3 py-1.5 text-sm rounded-lg muted-surface" />
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          ${topic.assignments.map((a, i) => {
+            const val = getAssignVal(a.id);
+            const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+            return `
+              <div class="surface-card rounded-xl p-4 shadow-xs space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2 py-0.5 text-[11px] font-bold rounded-full accent-teal-bg text-teal-700 dark:text-teal-300">${a.marks}</span>
+                  <span id="wc-${a.id}" class="text-[11px] text-muted">${words} words</span>
+                </div>
+                <p class="font-semibold text-sm">${i + 1}. ${a.prompt}</p>
+                <textarea rows="4" oninput="setAssignVal('${a.id}', this.value)"
+                  placeholder="Write your response here..."
+                  class="w-full p-2.5 text-sm rounded-lg muted-surface focus:outline-none focus:ring-2 focus:ring-teal-500">${val}</textarea>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function copyAssignmentText() {
+      const { topic } = currentEntry();
+      const lines = [
+        `26CGEO201 Assignment — ${topic.title}`,
+        `Name: ${getAssignVal('student_name') || 'N/A'} | Roll No: ${getAssignVal('student_roll') || 'N/A'}`,
+        ''
+      ];
+      topic.assignments.forEach((a, i) => {
+        lines.push(`${i + 1}. [${a.marks}] ${a.prompt}`);
+        lines.push(getAssignVal(a.id) || '(No answer entered)');
+        lines.push('');
+      });
+      const text = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Assignment answers copied!')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Assignment answers copied!'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // TAB 6: GLOSSARY & FLASHCARDS
+    // =========================================================================
+    function renderGlossaryTab() {
+      const filtered = GLOSSARY_1_1.filter(g =>
+        g.term.toLowerCase().includes(state.glossaryFilter.toLowerCase()) ||
+        g.def.toLowerCase().includes(state.glossaryFilter.toLowerCase())
+      );
+      const card = GLOSSARY_1_1[state.flashcardIndex % GLOSSARY_1_1.length];
+
+      return `
+        <!-- Flashcard Flip Mode -->
+        <div class="surface-card rounded-xl p-4 sm:p-5 shadow-xs space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-bold text-base">Quick Revision Flashcards</h2>
+            <span class="text-xs text-muted">${state.flashcardIndex + 1} / ${GLOSSARY_1_1.length}</span>
+          </div>
+          <div onclick="state.flashcardFlipped=!state.flashcardFlipped; renderActiveTab();"
+            class="flashcard ${state.flashcardFlipped ? 'flipped' : ''} cursor-pointer h-36 relative">
+            <div class="flashcard-inner w-full h-full relative">
+              <div class="flashcard-face absolute inset-0 rounded-xl accent-teal-bg border border-teal-500/30 flex flex-col items-center justify-center p-4 text-center">
+                <div class="text-[11px] font-bold uppercase text-teal-700 dark:text-teal-300 mb-1">Tap to Reveal Definition</div>
+                <div class="text-lg font-extrabold">${card.term}</div>
+              </div>
+              <div class="flashcard-face flashcard-back absolute inset-0 rounded-xl muted-surface flex flex-col items-center justify-center p-4 text-center">
+                <div class="text-xs font-bold text-teal-600 mb-1">${card.term}</div>
+                <div class="text-xs sm:text-sm leading-relaxed">${card.def}</div>
+              </div>
+            </div>
+          </div>
+          <div class="flex justify-between">
+            <button type="button" onclick="state.flashcardIndex=(state.flashcardIndex-1+${GLOSSARY_1_1.length})%${GLOSSARY_1_1.length}; state.flashcardFlipped=false; renderActiveTab();"
+              class="px-3 py-1.5 text-xs font-semibold rounded-lg muted-surface hover:border-teal-500">&larr; Prev Card</button>
+            <button type="button" onclick="state.flashcardIndex=(state.flashcardIndex+1)%${GLOSSARY_1_1.length}; state.flashcardFlipped=false; renderActiveTab();"
+              class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-teal-600 text-white">Next Card &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Searchable Glossary List -->
+        <div class="surface-card rounded-xl p-4 sm:p-5 shadow-xs space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-bold text-base">Unit I Key Terms (${filtered.length})</h2>
+            <input type="text" value="${state.glossaryFilter}" oninput="state.glossaryFilter=this.value; renderActiveTab();"
+              placeholder="Filter glossary..." class="px-3 py-1.5 text-xs rounded-lg muted-surface w-full sm:w-56" />
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            ${filtered.map(g => `
+              <div class="p-3 rounded-lg muted-surface">
+                <div class="font-bold text-xs sm:text-sm text-teal-700 dark:text-teal-300">${g.term}</div>
+                <p class="text-xs text-muted mt-1 leading-relaxed">${g.def}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // INTERACTIONS & GLOBAL HANDLERS
+    // =========================================================================
+    function selectTopic(unitId, topicId) {
+      state.unitId = unitId;
+      state.topicId = topicId;
+      state.activeTab = 'notes';
+      closeDrawer();
+      renderSidebars();
+      renderHeaderAndNav();
+      renderActiveTab();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      renderHeaderAndNav();
+      renderActiveTab();
+    }
+
+    function selectSphere(s) {
+      state.selectedSphere = s;
+      renderActiveTab();
+    }
+
+    function selectControl(c) {
+      state.selectedControl = c;
+      renderActiveTab();
+    }
+
+    function openPopover(ev, term) {
+      ev.stopPropagation();
+      const entry = GLOSSARY_1_1.find(g => g.term.toLowerCase() === term.toLowerCase());
+      if (!entry) return;
+      const pop = document.getElementById('glossary-popover');
+      document.getElementById('popover-term').textContent = entry.term;
+      document.getElementById('popover-def').textContent = entry.def;
+      pop.classList.remove('hidden');
+
+      const rect = ev.target.getBoundingClientRect();
+      const top = Math.min(window.innerHeight - 150, rect.bottom + 8);
+      const left = Math.min(window.innerWidth - 330, Math.max(12, rect.left));
+      pop.style.top = `${top}px`;
+      pop.style.left = `${left}px`;
+    }
+
+    function closeDrawer() {
+      document.getElementById('mobile-drawer').classList.add('hidden');
+    }
+
+    function toggleDarkMode() {
+      state.darkMode = !state.darkMode;
+      document.documentElement.classList.toggle('dark', state.darkMode);
+      showToast(state.darkMode ? 'Dark Mode enabled' : 'Light Mode enabled');
+    }
+
+    function toggleLectureMode() {
+      state.lectureMode = !state.lectureMode;
+      document.body.classList.toggle('lecture-mode', state.lectureMode);
+      document.getElementById('lecture-btn-label').textContent = state.lectureMode ? 'Exit Lecture' : 'Lecture Mode';
+      showToast(state.lectureMode ? 'Lecture / Projector Mode ON' : 'Standard Study Mode ON');
+    }
+
+    function openResourcesModal() {
+      closeDrawer();
+      const body = document.getElementById('resources-modal-body');
+      body.innerHTML = `
+        <div>
+          <h3 class="font-bold text-xs uppercase tracking-wider text-teal-600 mb-2">Essential Readings</h3>
+          <ul class="space-y-1 text-xs text-muted list-disc pl-4">
+            ${COURSE_META.essentialReadings.map(r => `<li>${r}</li>`).join('')}
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold text-xs uppercase tracking-wider text-teal-600 mb-2">Official E-Content Portals</h3>
+          <div class="flex flex-wrap gap-2">
+            ${COURSE_META.eContent.map(e => `
+              <a href="${e.url}" target="_blank" rel="noopener noreferrer"
+                class="px-3 py-1.5 text-xs font-semibold rounded-lg muted-surface hover:border-teal-500 text-teal-700 dark:text-teal-300">
+                ${e.label} &#8599;
+              </a>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      const modal = document.getElementById('resources-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function runSearch(query) {
+      const panel = document.getElementById('search-results-panel');
+      const list = document.getElementById('search-results-list');
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        panel.classList.add('hidden');
+        return;
+      }
+      const matches = [];
+      allTopicsFlat().forEach(({ unit, topic }) => {
+        if (topic.title.toLowerCase().includes(q) || topic.subtitle.toLowerCase().includes(q)) {
+          matches.push({ label: `${unit.code}: ${topic.title}`, action: `selectTopic('${unit.id}','${topic.id}')` });
+        }
+      });
+      GLOSSARY_1_1.forEach(g => {
+        if (g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q)) {
+          matches.push({ label: `Glossary: ${g.term} — ${g.def.slice(0, 70)}...`, action: `selectTopic('unit1','1.1'); switchTab('glossary');` });
+        }
+      });
+      list.innerHTML = matches.length
+        ? matches.slice(0, 8).map(m => `<button type="button" onclick="${m.action}" class="block w-full text-left px-3 py-2 rounded-lg muted-surface hover:border-teal-500 text-xs font-medium">${m.label}</button>`).join('')
+        : `<div class="text-xs text-muted">No matching topics or glossary terms found.</div>`;
+      panel.classList.remove('hidden');
+    }
+
+    // Wire up DOM events
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('menu-toggle-btn').addEventListener('click', () => {
+        if (window.innerWidth >= 1024 && !state.lectureMode) {
+          document.getElementById('desktop-sidebar').classList.toggle('lg:hidden');
+        } else {
+          document.getElementById('mobile-drawer').classList.remove('hidden');
+        }
+      });
+      document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
+      document.getElementById('mobile-drawer-backdrop').addEventListener('click', closeDrawer);
+
+      document.getElementById('dark-mode-btn').addEventListener('click', toggleDarkMode);
+      document.getElementById('drawer-dark-btn').addEventListener('click', () => { toggleDarkMode(); closeDrawer(); });
+      document.getElementById('lecture-mode-btn').addEventListener('click', toggleLectureMode);
+      document.getElementById('drawer-lecture-btn').addEventListener('click', () => { toggleLectureMode(); closeDrawer(); });
+      document.getElementById('resources-btn').addEventListener('click', openResourcesModal);
+      document.getElementById('drawer-resources-btn').addEventListener('click', openResourcesModal);
+      document.getElementById('close-resources-btn').addEventListener('click', () => {
+        document.getElementById('resources-modal').classList.add('hidden');
+        document.getElementById('resources-modal').classList.remove('flex');
+      });
+
+      document.getElementById('mobile-search-btn').addEventListener('click', () => {
+        document.getElementById('mobile-search-bar').classList.toggle('hidden');
+      });
+      document.getElementById('global-search').addEventListener('input', e => runSearch(e.target.value));
+      document.getElementById('mobile-search-input').addEventListener('input', e => runSearch(e.target.value));
+      document.getElementById('clear-search-btn').addEventListener('click', () => {
+        document.getElementById('global-search').value = '';
+        document.getElementById('mobile-search-input').value = '';
+        document.getElementById('search-results-panel').classList.add('hidden');
+      });
+
+      document.getElementById('mark-complete-btn').addEventListener('click', () => {
+        const { topic } = currentEntry();
+        if (state.studiedTopics.has(topic.id)) state.studiedTopics.delete(topic.id);
+        else state.studiedTopics.add(topic.id);
+        try { localStorage.setItem('cgeo201_studied', JSON.stringify([...state.studiedTopics])); } catch (e) {}
+        renderSidebars();
+        renderHeaderAndNav();
+      });
+
+      document.getElementById('prev-topic-btn').addEventListener('click', () => {
+        const flat = allTopicsFlat();
+        const idx = flat.findIndex(e => e.topic.id === state.topicId);
+        if (idx > 0) selectTopic(flat[idx - 1].unit.id, flat[idx - 1].topic.id);
+      });
+      document.getElementById('next-topic-btn').addEventListener('click', () => {
+        const flat = allTopicsFlat();
+        const idx = flat.findIndex(e => e.topic.id === state.topicId);
+        if (idx < flat.length - 1) selectTopic(flat[idx + 1].unit.id, flat[idx + 1].topic.id);
+      });
+
+      document.getElementById('close-popover-btn').addEventListener('click', () => {
+        document.getElementById('glossary-popover').classList.add('hidden');
+      });
+      document.addEventListener('click', () => {
+        document.getElementById('glossary-popover').classList.add('hidden');
+      });
+
+      renderSidebars();
+      renderHeaderAndNav();
+      renderActiveTab();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
