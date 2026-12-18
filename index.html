@@ -364,6 +364,31 @@
       { term: 'Applied Climatology', def: 'Branch using climate data to solve practical problems in agriculture, water management, energy, health, and urban design.' }
     ];
 
+    const GLOSSARY_1_2 = [
+      { term: 'Atmosphere', def: 'The thin, bottom-heavy envelope of gases, water vapour, and suspended particles held around Earth by gravity and rotating with it.' },
+      { term: 'Permanent Gases', def: 'Gases that keep fixed proportions in dry air up to ~80–90 km, including nitrogen (78.08%), oxygen (20.95%), argon (0.93%), and other noble gases.' },
+      { term: 'Variable Gases', def: 'Gases that change in time and space—water vapour, carbon dioxide, methane, and ozone—few in volume but decisive for climate.' },
+      { term: 'Greenhouse Effect', def: 'Warming of the lower atmosphere as gases like water vapour and CO₂ absorb and re-emit long-wave terrestrial radiation (average ~15 °C instead of −18 °C).' },
+      { term: 'Ozone', def: 'O₃ (~0.00006% average): absorbs harmful ultraviolet radiation in the upper stratosphere, but acts as a secondary pollutant near the ground.' },
+      { term: 'Secondary Pollutant', def: 'A pollutant not emitted directly; ground-level ozone forms from vehicle exhaust reacting in sunlight.' },
+      { term: 'Water Vapour', def: 'The most variable atmospheric gas (0% in cold deserts/polar air to ~4% in humid tropics); ~90% lies below 6 km.' },
+      { term: 'Latent Heat', def: 'Heat released when water vapour condenses—the main energy source for thunderstorms and cyclones and a major heat carrier from tropics to poles.' },
+      { term: 'Aerosols', def: 'Solid and liquid particles suspended in air (natural: sea salt, dust, volcanic ash, pollen; human-made: smoke, black carbon, sulphates, nitrates).' },
+      { term: 'Black Carbon', def: 'Soot produced by incomplete fuel burning and crop-residue smoke; absorbs sunlight and warms the atmosphere.' },
+      { term: 'Condensation Nuclei', def: 'Hygroscopic particles such as salt and sulphate onto which water vapour condenses, enabling clouds and fog to form.' },
+      { term: 'Rayleigh Scattering', def: 'Scattering of short blue wavelengths more than red by tiny molecules and fine particles, creating the blue sky and red–orange sunrise/sunset.' },
+      { term: 'Mie Scattering', def: 'Also called diffuse reflection; larger particles and cloud droplets scatter all wavelengths equally, making clouds white and haze grey.' },
+      { term: 'Shallow Inversion', def: 'A low-level temperature inversion that traps winter aerosols over the Indo-Gangetic Plain, producing dense smog and fog.' }
+    ];
+
+    function allGlossaryTerms() {
+      return [...GLOSSARY_1_1, ...GLOSSARY_1_2];
+    }
+
+    function glossaryForTopic(topicId) {
+      return topicId === '1.2' ? GLOSSARY_1_2 : GLOSSARY_1_1;
+    }
+
     const UNITS = [
       {
         id: 'unit1',
@@ -510,7 +535,135 @@
               { id: 'q4', marks: 'Seminar Prep', prompt: 'Prepare 3 talking points on how Applied Climatology can mitigate Urban Heat Islands in Indian cities.' }
             ]
           },
-          { id: '1.2', title: '1.2 Composition & Structure of Atmosphere', populated: false, subtitle: 'Gases, aerosols, thermal & compositional layers (Troposphere to Exosphere)' },
+          {
+            id: '1.2',
+            title: '1.2 Composition of Atmosphere',
+            populated: true,
+            subtitle: 'Gases, Water Vapour, Aerosols, Atmospheric Functions & India Aerosol Patterns (Structure ready to add next)',
+            notes: [
+              {
+                step: 'Step 1 · Introduction & Physical Properties',
+                bullets: [
+                  'The **Atmosphere** is the envelope of gases, **water vapour**, and suspended particles held around Earth by **gravity** and rotating with it—the medium of weather and climate and outer boundary of the biosphere.',
+                  '**Thin & bottom-heavy:** Half its mass lies below **~5.6 km**, **~90%** below **~16 km**, and **~99%** below **~32 km** (traces reach thousands of km).',
+                  '**Air properties:** Colourless, odourless, mobile, elastic, and compressible; exerts an average sea-level pressure of **1013.25 hPa (millibars)**.',
+                  '**Core functions:** Filters **UV radiation** (ozone layer); moderates temperature via the **Greenhouse Effect** (**~15 °C** instead of **−18 °C**); burns up meteors; drives the hydrological cycle; redistributes heat from tropics to poles.'
+                ]
+              },
+              {
+                step: 'Step 2 · Three Components & Two Gas Groups',
+                bullets: [
+                  'The atmosphere is a **mixture** (not a compound) of three components: **gases**, **water vapour**, and **aerosols** (solid & liquid particles).',
+                  'Without water vapour and aerosols, **dry air** has nearly constant composition up to **~80–90 km** because turbulence keeps it well mixed.',
+                  '**Permanent Gases:** Keep fixed proportions—nitrogen, oxygen, argon, and other noble gases.',
+                  '**Variable Gases:** Change in time and space—water vapour, carbon dioxide, methane, and ozone. Few in volume, but **decisive for climate**.'
+                ]
+              },
+              {
+                step: 'Step 3 · Major & Trace Gases (Dry Air by Volume)',
+                table: {
+                  headers: ['Gas', 'Share of Dry Air', 'Climatic & Biological Significance'],
+                  rows: [
+                    ['Nitrogen (N₂)', '78.08%', 'Chemically inert; dilutes O₂ & regulates combustion; fixed into soils by bacteria and lightning'],
+                    ['Oxygen (O₂)', '20.95%', 'Respiration, combustion, oxidation; source of ozone'],
+                    ['Argon (Ar)', '0.93%', 'Inert; formed by decay of potassium-40 in rocks'],
+                    ['Carbon dioxide (CO₂)', '~0.043% (~430 ppm)', 'Greenhouse gas; raw material of photosynthesis; rising each year'],
+                    ['Neon, Helium, Krypton, Xenon', 'traces', 'Inert noble gases'],
+                    ['Methane (CH₄)', '~0.0002% (~1.9 ppm)', 'Strong greenhouse gas; from wetlands, rice fields, livestock, fossil fuels'],
+                    ['Ozone (O₃)', '~0.00006% (avg)', 'Absorbs UV in stratosphere; pollutant near the ground']
+                  ]
+                },
+                bullets: [
+                  'Nearly all **oxygen** comes from **photosynthesis over the past 2.4 billion years**.',
+                  '**CO₂** is nearly transparent to incoming short-wave sunlight but absorbs & re-emits long-wave terrestrial radiation. Risen from **280 ppm** (pre-industrial) to **~430 ppm (2025–26)** at **~2–3 ppm/year**; about half of added CO₂ is absorbed by oceans and plants.',
+                  '**Ozone** forms in the upper stratosphere when UV splits O₂ and free atoms join other O₂ molecules. At ground level it is a harmful **Secondary Pollutant** formed from vehicle exhaust in sunlight.'
+                ]
+              },
+              {
+                step: 'Step 4 · Water Vapour: The Most Variable Gas',
+                bullets: [
+                  'Ranges from **nearly 0%** in cold deserts and polar air to **~4% by volume** in the humid tropics.',
+                  'Decreases with **latitude** and **height**: **~90%** lies below **6 km**, and **less than 1%** lies above **10 km**.',
+                  '**Source of all clouds & precipitation** and the **most important natural greenhouse gas** (absorbs long-wave Earth radiation and part of incoming infrared).',
+                  '**Latent Heat** released during condensation is the main energy source for **thunderstorms and cyclones** and carries heat from tropics to poles.'
+                ]
+              },
+              {
+                step: 'Step 5 · Aerosols (Particulate Matter) & Scattering',
+                bullets: [
+                  '**Natural aerosols:** Sea salt (breaking waves), desert dust, volcanic ash & sulphate, pollen, spores, meteoric dust. Large eruptions inject sulphate into the stratosphere (**Mount Pinatubo, 1991**, cooled global surface by **~0.5 °C** for over a year).',
+                  '**Human-made aerosols:** Smoke, **Black Carbon** (soot), sulphate & nitrate from fuel burning, and crop-residue smoke.',
+                  '**Condensation Nuclei:** Hygroscopic particles (salt, sulphate) on which water vapour condenses to form clouds and fog.',
+                  '**Rayleigh Scattering:** Tiny molecules & fine particles scatter short blue wavelengths more than red → **blue sky** & **red–orange sunrise/sunset**.',
+                  '**Mie Scattering** (diffuse reflection): Larger particles & cloud droplets scatter all wavelengths equally → **white clouds** & **grey haze**.',
+                  '**Climate & twilight:** Sulphates reflect sunlight and **cool**; **Black Carbon** absorbs and **warms**; particles alter cloud brightness/lifetime and prolong dawn & dusk.'
+                ]
+              }
+            ],
+            indiaSpotlight: {
+              title: 'India Spotlight: Seasonal Aerosol Patterns',
+              points: [
+                '**Winter (Indo-Gangetic Plain):** A dense aerosol layer forms from crop-residue burning, vehicles, industry, and household fuel; a **Shallow Inversion** traps it near the surface, producing smog and fog.',
+                '**Pre-Monsoon (NW India):** Dust transported from the **Thar Desert** and **Arabia** sharply raises the aerosol load over north-western India.'
+              ]
+            },
+            quizzes: [
+              {
+                q: 'Roughly what fraction of the atmosphere’s total mass lies below 5.6 km?',
+                options: ['25%', '50% (half)', '90%', '99%'],
+                answer: 1,
+                exp: 'The atmosphere is thin and bottom-heavy: half of its mass lies below ~5.6 km, ~90% below 16 km, and ~99% below 32 km.'
+              },
+              {
+                q: 'Without the natural greenhouse effect, Earth’s average surface temperature would be roughly:',
+                options: ['−18 °C instead of ~15 °C', '0 °C instead of ~25 °C', '5 °C instead of ~15 °C', '−5 °C instead of ~10 °C'],
+                answer: 0,
+                exp: 'The atmosphere moderates temperature through the greenhouse effect; without it Earth’s surface would average about −18 °C instead of ~15 °C.'
+              },
+              {
+                q: 'Up to roughly what altitude does dry air keep a nearly constant composition due to turbulent mixing?',
+                options: ['16 km', '32 km', '80–90 km', '150–200 km'],
+                answer: 2,
+                exp: 'Without water vapour and aerosols, dry air has nearly constant composition up to about 80–90 km because turbulence keeps it well mixed.'
+              },
+              {
+                q: 'Which gas is the most abundant in dry air by volume (78.08%) and regulates combustion by diluting oxygen?',
+                options: ['Oxygen (O₂)', 'Argon (Ar)', 'Nitrogen (N₂)', 'Carbon dioxide (CO₂)'],
+                answer: 2,
+                exp: 'Nitrogen (N₂) makes up 78.08% of dry air, is chemically inert, dilutes oxygen, and is fixed into soils by bacteria and lightning.'
+              },
+              {
+                q: 'Atmospheric CO₂ has risen from ~280 ppm before industrialisation to approximately what level in 2025–26?',
+                options: ['320 ppm', '380 ppm', '430 ppm', '510 ppm'],
+                answer: 2,
+                exp: 'CO₂ has climbed from ~280 ppm pre-industrially to about 430 ppm (2025–26), increasing by roughly 2–3 ppm per year.'
+              },
+              {
+                q: 'Roughly what percentage of atmospheric water vapour lies below 6 km?',
+                options: ['50%', '70%', '90%', '99%'],
+                answer: 2,
+                exp: 'Because air’s moisture capacity depends on temperature, about 90% of water vapour lies below 6 km and less than 1% above 10 km.'
+              },
+              {
+                q: 'Which volcanic eruption in 1991 injected sulphate into the stratosphere and cooled the global surface by ~0.5 °C for over a year?',
+                options: ['Krakatoa', 'Mount St. Helens', 'Mount Pinatubo', 'Mount Vesuvius'],
+                answer: 2,
+                exp: 'Mount Pinatubo (1991) injected sulphate aerosols into the stratosphere, cooling the global surface by about 0.5 °C for over a year.'
+              },
+              {
+                q: 'Why does the sky appear blue while clouds appear white?',
+                options: ['Mie scattering makes the sky blue; Rayleigh makes clouds white', 'Rayleigh scattering scatters short blue wavelengths; Mie scattering scatters all wavelengths equally', 'Water vapour absorbs red light in clouds', 'Ozone emits blue light in the troposphere'],
+                answer: 1,
+                exp: 'Tiny molecules scatter short blue wavelengths more than red (Rayleigh scattering → blue sky), while larger cloud droplets scatter all wavelengths equally (Mie scattering → white clouds).'
+              }
+            ],
+            assignments: [
+              { id: 'c12_q1', marks: '2 Marks', prompt: 'Distinguish between Permanent Gases and Variable Gases with two examples of each.' },
+              { id: 'c12_q2', marks: '5 Marks', prompt: 'Explain why water vapour is called the most variable gas and describe its three main climatic roles.' },
+              { id: 'c12_q3', marks: '10 Marks', prompt: 'Discuss the composition of dry air, the dual role of ozone (stratospheric vs. ground-level), and the climatic effects of natural and human-made aerosols.' },
+              { id: 'c12_q4', marks: 'Seminar Prep', prompt: 'Outline the winter aerosol problem over the Indo-Gangetic Plain and the role of shallow temperature inversions in trapping smog.' }
+            ]
+          },
           { id: '1.3', title: '1.3 Insolation & Heat Budget of the Earth', populated: false, subtitle: 'Solar constant, albedo, shortwave/longwave radiation balance' },
           { id: '1.4', title: '1.4 Factors Affecting Temperature', populated: false, subtitle: 'Latitude, altitude, continentality, currents, slope & cloud cover' },
           { id: '1.5', title: '1.5 Horizontal & Vertical Temperature Distribution', populated: false, subtitle: 'Lapse rates, isotherms, thermal equator' },
@@ -586,7 +739,7 @@
       darkMode: false,
       lectureMode: false,
       studiedTopics: new Set(),
-      quizAnswers: {}, // { qIndex: selectedOption }
+      quizAnswers: {}, // keyed by topicId: { qIndex: selectedOption }
       gameSorterIndex: 0,
       gameSorterScore: 0,
       gameSorterStreak: 0,
@@ -594,6 +747,13 @@
       sphereMatches: {},
       selectedSphere: 'atmosphere',
       selectedControl: 'altitude',
+      selectedGas: 'N2',
+      scatteringMode: 'rayleigh',
+      gasSorterIndex: 0,
+      gasSorterScore: 0,
+      gasSorterStreak: 0,
+      gasSorterDone: false,
+      gasMatches: {},
       flashcardIndex: 0,
       flashcardFlipped: false,
       glossaryFilter: ''
@@ -626,7 +786,7 @@
 
     // Highlight bolded glossary terms in notes
     function formatNoteText(raw) {
-      const termMap = new Map(GLOSSARY_1_1.map(g => [g.term.toLowerCase(), g.term]));
+      const termMap = new Map(allGlossaryTerms().map(g => [g.term.toLowerCase(), g.term]));
       let out = raw.replace(/\*\*(.+?)\*\*/g, (_, inner) => {
         const key = inner.toLowerCase();
         if (termMap.has(key)) {
@@ -747,18 +907,23 @@
       }
 
       if (state.activeTab === 'notes') panel.innerHTML = renderNotesTab(unit, topic);
-      else if (state.activeTab === 'diagrams') panel.innerHTML = renderDiagramsTab();
-      else if (state.activeTab === 'lab') panel.innerHTML = renderLabTab();
+      else if (state.activeTab === 'diagrams') panel.innerHTML = topic.id === '1.2' ? renderDiagrams12Tab() : renderDiagramsTab();
+      else if (state.activeTab === 'lab') panel.innerHTML = topic.id === '1.2' ? renderLab12Tab() : renderLabTab();
       else if (state.activeTab === 'quizzes') panel.innerHTML = renderQuizzesTab(topic);
       else if (state.activeTab === 'assignments') panel.innerHTML = renderAssignmentsTab(topic);
-      else if (state.activeTab === 'glossary') panel.innerHTML = renderGlossaryTab();
+      else if (state.activeTab === 'glossary') panel.innerHTML = renderGlossaryTab(topic);
 
       lucide.createIcons();
 
       // Post-render hooks for interactive widgets
       if (state.activeTab === 'lab') {
-        updateLapseCalc();
-        renderTempRangeChart();
+        if (topic.id === '1.2') {
+          updateAtmMassExplorer();
+          updateCo2Projection();
+        } else {
+          updateLapseCalc();
+          renderTempRangeChart();
+        }
       }
     }
 
@@ -799,8 +964,29 @@
           </ul>
         `;
 
-        // Embed compact inline diagram preview right after Step 5 (Climate System)
-        const inlinePreview = idx === 4 ? `
+        // Embed compact inline diagram preview right after Step 5 (or Step 3 for Topic 1.2)
+        const inlinePreview = (topic.id === '1.2' && idx === 2) ? `
+          <div class="mt-4 p-3.5 rounded-xl muted-surface flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <svg viewBox="0 0 120 80" class="w-24 h-16 shrink-0 rounded-lg bg-white dark:bg-slate-900 p-1 border" style="border-color: var(--border-color);">
+                <rect x="8" y="18" width="76" height="14" rx="3" fill="#0f4c81"/>
+                <text x="12" y="28" font-size="6.5" font-weight="bold" fill="#fff">N₂ 78.08%</text>
+                <rect x="8" y="36" width="22" height="14" rx="3" fill="#0d9488"/>
+                <text x="34" y="46" font-size="6.5" font-weight="bold" fill="#0d9488">O₂ 20.95%</text>
+                <rect x="8" y="54" width="6" height="10" rx="2" fill="#f59e0b"/>
+                <text x="18" y="62" font-size="6" fill="#64748b">Ar 0.93% · CO₂ ~430 ppm</text>
+              </svg>
+              <div>
+                <div class="text-xs font-bold">Inline Reference: Dry Air Composition &amp; Altitude Mass</div>
+                <div class="text-xs text-muted">Explore clickable gases, 50/90/99% mass heights &amp; Rayleigh vs. Mie scattering.</div>
+              </div>
+            </div>
+            <button type="button" onclick="switchTab('diagrams')"
+              class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-teal-600 text-white hover:bg-teal-700 shrink-0 transition">
+              Open in Diagrams &amp; Maps &rarr;
+            </button>
+          </div>
+        ` : (topic.id === '1.1' && idx === 4) ? `
           <div class="mt-4 p-3.5 rounded-xl muted-surface flex flex-col sm:flex-row items-center justify-between gap-3">
             <div class="flex items-center gap-3">
               <svg viewBox="0 0 120 80" class="w-24 h-16 shrink-0 rounded-lg bg-white dark:bg-slate-900 p-1 border" style="border-color: var(--border-color);">
@@ -1262,12 +1448,339 @@
     }
 
     // =========================================================================
+    // TOPIC 1.2 DIAGRAMS & MAPS
+    // =========================================================================
+    const GAS_INFO = {
+      N2: { name: 'Nitrogen (N₂)', share: '78.08%', color: '#0f4c81', group: 'Permanent Gas', role: 'Chemically inert; dilutes oxygen and regulates combustion. Fixed into soils by bacteria and lightning.' },
+      O2: { name: 'Oxygen (O₂)', share: '20.95%', color: '#0d9488', group: 'Permanent Gas', role: 'Essential for respiration, combustion, and oxidation; source of stratospheric ozone. Produced mainly by photosynthesis over the past 2.4 billion years.' },
+      Ar: { name: 'Argon (Ar)', share: '0.93%', color: '#64748b', group: 'Permanent Gas', role: 'Inert noble gas formed by radioactive decay of potassium-40 in rocks.' },
+      CO2: { name: 'Carbon Dioxide (CO₂)', share: '~0.043% (~430 ppm)', color: '#d97706', group: 'Variable Gas', role: 'Key greenhouse gas & raw material of photosynthesis. Risen from ~280 ppm (pre-industrial) to ~430 ppm (2025–26) at ~2–3 ppm/year.' },
+      CH4: { name: 'Methane (CH₄)', share: '~0.0002% (~1.9 ppm)', color: '#ea580c', group: 'Variable Gas', role: 'Strong greenhouse gas released from wetlands, rice fields, livestock, and fossil fuels.' },
+      O3: { name: 'Ozone (O₃)', share: '~0.00006% avg', color: '#7c3aed', group: 'Variable Gas', role: 'Absorbs harmful UV radiation in the upper stratosphere; harmful secondary pollutant from vehicle exhaust near the ground.' }
+    };
+
+    function renderDiagrams12Tab() {
+      const g = GAS_INFO[state.selectedGas] || GAS_INFO.N2;
+      const isRay = state.scatteringMode === 'rayleigh';
+
+      return `
+        <div class="surface-card rounded-xl p-4 sm:p-5 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-bold text-base">1. Interactive Dry Air Composition Explorer</h2>
+              <p class="text-xs text-muted">Select any gas to view its volume share, category, and climatic role.</p>
+            </div>
+            <span class="px-2.5 py-1 text-xs font-semibold rounded-full accent-teal-bg text-teal-700 dark:text-teal-300">Mixed up to ~80–90 km</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-center">
+            <div class="md:col-span-3 muted-surface rounded-xl p-4 space-y-2.5">
+              ${Object.entries(GAS_INFO).map(([k, info]) => {
+                const widthPct = k === 'N2' ? 78.08 : k === 'O2' ? 20.95 : k === 'Ar' ? 4 : 2.2;
+                const active = state.selectedGas === k;
+                return `
+                  <button type="button" onclick="state.selectedGas='${k}'; renderActiveTab();"
+                    class="w-full text-left p-2 rounded-lg transition border ${active ? 'bg-teal-600/10 border-teal-500' : 'border-transparent hover:bg-slate-200/40 dark:hover:bg-slate-700/30'}">
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span>${info.name}</span>
+                      <span>${info.share}</span>
+                    </div>
+                    <div class="h-3 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                      <div class="h-full rounded-full" style="width:${widthPct}%; background-color:${info.color};"></div>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="md:col-span-2 p-4 rounded-xl accent-teal-bg border border-teal-500/30 space-y-2">
+              <span class="inline-block px-2 py-0.5 text-[10px] font-bold uppercase rounded-full text-white" style="background-color:${g.color};">${g.group}</span>
+              <h3 class="font-bold text-base">${g.name}</h3>
+              <div class="text-sm font-extrabold" style="color:${g.color};">${g.share}</div>
+              <p class="text-xs sm:text-sm leading-relaxed">${g.role}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Atmospheric Mass & Water Vapour Vertical Profile -->
+          <div class="surface-card rounded-xl p-4 sm:p-5 shadow-xs space-y-3">
+            <h2 class="font-bold text-base">2. Atmospheric Mass &amp; Water Vapour by Height</h2>
+            <p class="text-xs text-muted">The atmosphere is bottom-heavy: mass and moisture concentrate near the surface.</p>
+            <div class="muted-surface rounded-xl p-3">
+              <svg viewBox="0 0 380 220" class="w-full h-auto">
+                <rect x="65" y="15" width="290" height="175" rx="6" fill="#0f4c81" opacity="0.06"/>
+                <!-- Horizontal reference lines -->
+                <line x1="65" y1="30" x2="355" y2="30" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/>
+                <text x="58" y="34" text-anchor="end" font-size="9" font-weight="bold" fill="#475569">90 km</text>
+                <text x="75" y="25" font-size="9" font-weight="bold" fill="#0f4c81">Dry air constant up to 80–90 km</text>
+
+                <line x1="65" y1="78" x2="355" y2="78" stroke="#0f4c81" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <text x="58" y="82" text-anchor="end" font-size="9" font-weight="bold" fill="#0f4c81">32 km</text>
+                <text x="75" y="73" font-size="9.5" font-weight="bold" fill="#0f4c81">~99% of total mass below</text>
+
+                <line x1="65" y1="118" x2="355" y2="118" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <text x="58" y="122" text-anchor="end" font-size="9" font-weight="bold" fill="#0284c7">16 km</text>
+                <text x="75" y="113" font-size="9.5" font-weight="bold" fill="#0284c7">~90% of total mass below</text>
+
+                <line x1="65" y1="142" x2="355" y2="142" stroke="#0d9488" stroke-width="1.5"/>
+                <text x="58" y="146" text-anchor="end" font-size="9" font-weight="bold" fill="#0d9488">10 km</text>
+                <text x="230" y="137" font-size="9" font-weight="bold" fill="#0d9488">&lt;1% water vapour above</text>
+
+                <rect x="65" y="160" width="290" height="30" fill="#0d9488" opacity="0.22"/>
+                <text x="58" y="164" text-anchor="end" font-size="9" font-weight="bold" fill="#0f766e">5.6–6 km</text>
+                <text x="75" y="179" font-size="9.5" font-weight="bold" fill="#0f766e">50% mass (&lt;5.6 km) · ~90% water vapour (&lt;6 km)</text>
+
+                <line x1="65" y1="190" x2="355" y2="190" stroke="#334155" stroke-width="2"/>
+                <text x="58" y="194" text-anchor="end" font-size="9" font-weight="bold" fill="#334155">0 km</text>
+                <text x="210" y="208" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#334155">Sea Level · Avg Pressure: 1013.25 hPa (mb)</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Rayleigh vs Mie Scattering Toggle -->
+          <div class="surface-card rounded-xl p-4 sm:p-5 shadow-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-bold text-base">3. Rayleigh vs. Mie Scattering</h2>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="state.scatteringMode='rayleigh'; renderActiveTab();"
+                  class="px-2.5 py-1 text-xs font-semibold rounded-lg ${isRay ? 'bg-sky-600 text-white' : 'muted-surface'}">Rayleigh</button>
+                <button type="button" onclick="state.scatteringMode='mie'; renderActiveTab();"
+                  class="px-2.5 py-1 text-xs font-semibold rounded-lg ${!isRay ? 'bg-slate-600 text-white' : 'muted-surface'}">Mie (Diffuse)</button>
+              </div>
+            </div>
+            <div class="muted-surface rounded-xl p-3">
+              <svg viewBox="0 0 360 155" class="w-full h-auto">
+                <rect x="0" y="0" width="360" height="155" rx="8" fill="${isRay ? '#0284c7' : '#94a3b8'}" opacity="${isRay ? '0.2' : '0.32'}"/>
+                <circle cx="42" cy="78" r="20" fill="#f59e0b"/>
+                <line x1="65" y1="78" x2="155" y2="78" stroke="#f59e0b" stroke-width="4"/>
+                <circle cx="170" cy="78" r="${isRay ? '7' : '22'}" fill="${isRay ? '#0284c7' : '#f8fafc'}" stroke="#334155" stroke-width="1.5"/>
+                <text x="170" y="122" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e293b">${isRay ? 'Tiny Molecules & Fine Particles' : 'Larger Particles / Cloud Droplets'}</text>
+                ${isRay ? `
+                  <line x1="178" y1="74" x2="270" y2="30" stroke="#0284c7" stroke-width="3"/>
+                  <line x1="178" y1="78" x2="285" y2="62" stroke="#0ea5e9" stroke-width="2.5"/>
+                  <line x1="178" y1="82" x2="275" y2="95" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <text x="295" y="34" font-size="9" font-weight="bold" fill="#0369a1">Blue Sky</text>
+                  <text x="295" y="98" font-size="9" font-weight="bold" fill="#c2410c">Red Sunset</text>
+                ` : `
+                  <line x1="194" y1="68" x2="280" y2="38" stroke="#f8fafc" stroke-width="3"/>
+                  <line x1="194" y1="78" x2="285" y2="78" stroke="#f8fafc" stroke-width="3"/>
+                  <line x1="194" y1="88" x2="280" y2="118" stroke="#f8fafc" stroke-width="3"/>
+                  <text x="290" y="65" font-size="9" font-weight="bold" fill="#334155">White Clouds</text>
+                  <text x="290" y="88" font-size="9" font-weight="bold" fill="#475569">&amp; Grey Haze</text>
+                `}
+              </svg>
+            </div>
+            <p class="text-xs sm:text-sm p-3 rounded-lg accent-teal-bg">
+              ${isRay
+                ? '<strong>Rayleigh Scattering:</strong> Tiny gas molecules and fine particles scatter short blue wavelengths far more than red, producing a blue sky overhead and red–orange sunrises/sunsets along long light paths.'
+                : '<strong>Mie Scattering (Diffuse Reflection):</strong> Larger dust particles and cloud droplets scatter all wavelengths equally, making clouds look white and dense haze look grey.'}
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TOPIC 1.2 LAB & GAMES
+    // =========================================================================
+    const GAS_SORTER_ITEMS = [
+      { text: 'Nitrogen (N₂ — 78.08%)', type: 'Permanent', why: 'Keeps a fixed proportion in dry air up to ~80–90 km.' },
+      { text: 'Water Vapour (0%–4%)', type: 'Variable', why: 'Most variable gas; ~90% lies below 6 km.' },
+      { text: 'Argon (Ar — 0.93%)', type: 'Permanent', why: 'Inert noble gas formed by decay of potassium-40.' },
+      { text: 'Carbon Dioxide (~430 ppm)', type: 'Variable', why: 'Rising ~2–3 ppm/year from fossil fuels & deforestation.' },
+      { text: 'Oxygen (O₂ — 20.95%)', type: 'Permanent', why: 'Fixed share of dry air produced mainly by photosynthesis.' },
+      { text: 'Ozone (O₃ — ~0.00006%)', type: 'Variable', why: 'Varies sharply between stratospheric UV shield and surface pollutant.' }
+    ];
+
+    const GAS_MATCH_QUESTIONS = [
+      { clue: 'Dilutes oxygen & regulates combustion (78.08%)', answer: 'Nitrogen (N₂)' },
+      { clue: 'Risen from 280 ppm to ~430 ppm (2025–26)', answer: 'Carbon Dioxide (CO₂)' },
+      { clue: 'UV shield aloft; secondary pollutant at ground', answer: 'Ozone (O₃)' },
+      { clue: 'Releases latent heat driving cyclones', answer: 'Water Vapour' },
+      { clue: 'Hygroscopic salt/sulphate enabling clouds', answer: 'Condensation Nuclei' }
+    ];
+
+    function renderLab12Tab() {
+      const item = GAS_SORTER_ITEMS[state.gasSorterIndex];
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Simulator 1: Altitude Mass & Water Vapour Explorer -->
+          <div class="surface-card rounded-xl p-4 sm:p-5 shadow-xs space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-bold text-base flex items-center gap-2">
+                <i data-lucide="layers" class="w-4 h-4 text-teal-600"></i>
+                <span>Simulator 1: Altitude Mass &amp; Moisture</span>
+              </h2>
+              <span id="atm-alt-label" class="text-xs font-bold text-teal-600">5.6 km</span>
+            </div>
+            <p class="text-xs text-muted">Slide altitude (0–100 km) to inspect key atmospheric mass and water vapour thresholds.</p>
+            <input id="atm-alt-slider" type="range" min="0" max="100" step="0.2" value="5.6" oninput="updateAtmMassExplorer()" class="w-full accent-teal-600" />
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="setAtmAltPreset(5.6)" class="px-2 py-1 text-xs font-semibold rounded-lg muted-surface hover:border-teal-500">5.6 km</button>
+              <button type="button" onclick="setAtmAltPreset(10)" class="px-2 py-1 text-xs font-semibold rounded-lg muted-surface hover:border-teal-500">10 km</button>
+              <button type="button" onclick="setAtmAltPreset(16)" class="px-2 py-1 text-xs font-semibold rounded-lg muted-surface hover:border-teal-500">16 km</button>
+              <button type="button" onclick="setAtmAltPreset(32)" class="px-2 py-1 text-xs font-semibold rounded-lg muted-surface hover:border-teal-500">32 km</button>
+              <button type="button" onclick="setAtmAltPreset(85)" class="px-2 py-1 text-xs font-semibold rounded-lg muted-surface hover:border-teal-500">85 km</button>
+            </div>
+            <div id="atm-mass-readout" class="p-3.5 rounded-xl accent-teal-bg border border-teal-500/30 space-y-1 text-xs sm:text-sm"></div>
+          </div>
+
+          <!-- Simulator 2: CO2 Trajectory Explorer -->
+          <div class="surface-card rounded-xl p-4 sm:p-5 shadow-xs space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-bold text-base flex items-center gap-2">
+                <i data-lucide="trending-up" class="w-4 h-4 text-amber-500"></i>
+                <span>Simulator 2: CO₂ Growth Calculator</span>
+              </h2>
+              <span class="text-xs font-semibold text-muted">Base: ~430 ppm (2026)</span>
+            </div>
+            <p class="text-xs text-muted">Explore future CO₂ levels using the grounded growth range of <strong>2–3 ppm/year</strong> (pre-industrial: 280 ppm).</p>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Growth Rate (ppm/yr)</label>
+                <input id="co2-rate" type="number" min="2" max="3" step="0.1" value="2.5" oninput="updateCo2Projection()" class="w-full px-3 py-1.5 text-sm rounded-lg muted-surface" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Years Ahead (from 2026)</label>
+                <input id="co2-years" type="number" min="1" max="50" step="1" value="10" oninput="updateCo2Projection()" class="w-full px-3 py-1.5 text-sm rounded-lg muted-surface" />
+              </div>
+            </div>
+            <div id="co2-readout" class="p-3.5 rounded-xl accent-amber-bg border border-amber-500/30 flex items-center justify-between"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Mini-Game 1: Permanent vs Variable Gas Sorter -->
+          <div class="surface-card rounded-xl p-4 sm:p-5 shadow-xs space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-bold text-base flex items-center gap-2">
+                <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i>
+                <span>Mini-Game 1: Permanent or Variable?</span>
+              </h2>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full accent-teal-bg text-teal-700 dark:text-teal-300">
+                Score: ${state.gasSorterScore}/${GAS_SORTER_ITEMS.length} &bull; Streak: ${state.gasSorterStreak}
+              </span>
+            </div>
+            ${state.gasSorterDone ? `
+              <div class="p-4 rounded-xl accent-teal-bg text-center space-y-2">
+                <div class="font-bold text-base">Round Complete! You scored ${state.gasSorterScore} / ${GAS_SORTER_ITEMS.length}</div>
+                <button type="button" onclick="state.gasSorterIndex=0; state.gasSorterScore=0; state.gasSorterStreak=0; state.gasSorterDone=false; renderActiveTab();"
+                  class="px-4 py-1.5 text-xs font-bold rounded-lg bg-teal-600 text-white">Play Again</button>
+              </div>
+            ` : `
+              <div class="p-4 rounded-xl muted-surface text-center space-y-3">
+                <div class="text-[11px] font-semibold text-muted uppercase">Card ${state.gasSorterIndex + 1} of ${GAS_SORTER_ITEMS.length}</div>
+                <div class="font-bold text-sm sm:text-base">${item.text}</div>
+                <div class="flex justify-center gap-3 pt-1">
+                  <button type="button" onclick="answerGasSorter('Permanent')" class="px-4 py-2 text-xs font-bold rounded-lg bg-sky-700 text-white hover:bg-sky-800">Permanent Gas</button>
+                  <button type="button" onclick="answerGasSorter('Variable')" class="px-4 py-2 text-xs font-bold rounded-lg bg-teal-600 text-white hover:bg-teal-700">Variable Gas</button>
+                </div>
+              </div>
+            `}
+          </div>
+
+          <!-- Mini-Game 2: Match Gas / Role -->
+          <div class="surface-card rounded-xl p-4 sm:p-5 shadow-xs space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-bold text-base flex items-center gap-2">
+                <i data-lucide="puzzle" class="w-4 h-4 text-teal-600"></i>
+                <span>Mini-Game 2: Match the Component</span>
+              </h2>
+              <button type="button" onclick="state.gasMatches={}; renderActiveTab();" class="text-xs font-semibold text-teal-600 hover:underline">Reset</button>
+            </div>
+            <div class="space-y-2">
+              ${GAS_MATCH_QUESTIONS.map((q, idx) => {
+                const chosen = state.gasMatches[idx];
+                const isRight = chosen === q.answer;
+                return `
+                  <div class="p-2.5 rounded-lg muted-surface flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                    <span class="font-medium">${q.clue}</span>
+                    <select onchange="state.gasMatches[${idx}]=this.value; renderActiveTab();"
+                      class="px-2 py-1 rounded-md surface-card font-semibold ${chosen ? (isRight ? 'border-teal-500 text-teal-600' : 'border-rose-500 text-rose-600') : ''}">
+                      <option value="">Select match...</option>
+                      ${['Nitrogen (N₂)', 'Carbon Dioxide (CO₂)', 'Ozone (O₃)', 'Water Vapour', 'Condensation Nuclei'].map(opt =>
+                        `<option value="${opt}" ${chosen === opt ? 'selected' : ''}>${opt}</option>`
+                      ).join('')}
+                    </select>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setAtmAltPreset(km) {
+      const sl = document.getElementById('atm-alt-slider');
+      if (sl) { sl.value = km; updateAtmMassExplorer(); }
+    }
+
+    function updateAtmMassExplorer() {
+      const sl = document.getElementById('atm-alt-slider');
+      const box = document.getElementById('atm-mass-readout');
+      const lbl = document.getElementById('atm-alt-label');
+      if (!sl || !box || !lbl) return;
+      const km = parseFloat(sl.value);
+      lbl.textContent = `${km.toFixed(1)} km`;
+
+      let massNote = 'Traces of gases continue thousands of km above.';
+      if (km === 0) massNote = 'Sea level: average air pressure is 1013.25 hPa (mb).';
+      else if (km < 5.6) massNote = 'Below 5.6 km: over half of total atmospheric mass lies above and around you.';
+      else if (km < 16) massNote = 'Between 5.6 km and 16 km: more than 50% of atmospheric mass is below you (reaching ~90% below 16 km).';
+      else if (km < 32) massNote = 'Above 16 km: ~90%+ of atmospheric mass is below you (reaching ~99% below 32 km).';
+      else if (km <= 90) massNote = 'Above 32 km: ~99% of atmospheric mass is below you; dry air stays well mixed up to ~80–90 km.';
+
+      let wvNote = km < 6 ? 'High moisture zone (~90% of water vapour lies below 6 km).' : km <= 10 ? 'Rapidly drying zone (remaining ~10% up to 10 km).' : 'Extremely dry (<1% of water vapour lies above 10 km).';
+      box.innerHTML = `<div><strong>Mass Status:</strong> ${massNote}</div><div><strong>Water Vapour:</strong> ${wvNote}</div>`;
+    }
+
+    function updateCo2Projection() {
+      const rateEl = document.getElementById('co2-rate');
+      const yrsEl = document.getElementById('co2-years');
+      const box = document.getElementById('co2-readout');
+      if (!rateEl || !yrsEl || !box) return;
+      const rate = Math.min(3, Math.max(2, parseFloat(rateEl.value) || 2.5));
+      const yrs = Math.min(50, Math.max(1, parseInt(yrsEl.value, 10) || 10));
+      const projected = Math.round(430 + rate * yrs);
+      const pctAbovePre = Math.round(((projected - 280) / 280) * 100);
+      box.innerHTML = `
+        <div>
+          <div class="text-xs text-muted">Projected CO₂ in ${2026 + yrs}</div>
+          <div class="text-2xl font-extrabold text-amber-700 dark:text-amber-300">~${projected} ppm</div>
+        </div>
+        <div class="text-right">
+          <div class="text-xs text-muted">vs. Pre-Industrial (280 ppm)</div>
+          <div class="text-sm font-bold">+${pctAbovePre}%</div>
+        </div>
+      `;
+    }
+
+    function answerGasSorter(choice) {
+      const item = GAS_SORTER_ITEMS[state.gasSorterIndex];
+      if (choice === item.type) {
+        state.gasSorterScore++;
+        state.gasSorterStreak++;
+        showToast(`Correct! ${item.why}`);
+      } else {
+        state.gasSorterStreak = 0;
+        showToast(`Not quite — it's ${item.type}: ${item.why}`);
+      }
+      if (state.gasSorterIndex + 1 >= GAS_SORTER_ITEMS.length) state.gasSorterDone = true;
+      else state.gasSorterIndex++;
+      renderActiveTab();
+    }
+
+    // =========================================================================
     // TAB 4: QUIZZES
     // =========================================================================
     function renderQuizzesTab(topic) {
       const qs = topic.quizzes;
-      const answeredCount = Object.keys(state.quizAnswers).length;
-      const score = qs.reduce((acc, q, i) => acc + (state.quizAnswers[i] === q.answer ? 1 : 0), 0);
+      if (!state.quizAnswers[topic.id]) state.quizAnswers[topic.id] = {};
+      const tAns = state.quizAnswers[topic.id];
+      const answeredCount = Object.keys(tAns).length;
+      const score = qs.reduce((acc, q, i) => acc + (tAns[i] === q.answer ? 1 : 0), 0);
 
       return `
         <div class="surface-card rounded-xl p-4 sm:p-5 shadow-xs flex flex-wrap items-center justify-between gap-2">
@@ -1275,13 +1788,13 @@
             <h2 class="font-bold text-base">Self-Check Quiz: ${topic.title}</h2>
             <p class="text-xs text-muted">Answered ${answeredCount} / ${qs.length} &bull; Current Score: <strong>${score}</strong></p>
           </div>
-          <button type="button" onclick="state.quizAnswers={}; renderActiveTab();"
+          <button type="button" onclick="state.quizAnswers['${topic.id}']={}; renderActiveTab();"
             class="px-3 py-1.5 text-xs font-semibold rounded-lg muted-surface hover:border-teal-500">Reset Quiz</button>
         </div>
 
         <div class="space-y-3">
           ${qs.map((q, qi) => {
-            const chosen = state.quizAnswers[qi];
+            const chosen = tAns[qi];
             const isAnswered = chosen !== undefined;
             return `
               <div class="surface-card rounded-xl p-4 shadow-xs space-y-2.5">
@@ -1294,7 +1807,7 @@
                       else if (oi === chosen) cls = 'bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-300';
                     }
                     return `
-                      <button type="button" onclick="state.quizAnswers[${qi}]=${oi}; renderActiveTab();"
+                      <button type="button" onclick="if(!state.quizAnswers['${topic.id}']) state.quizAnswers['${topic.id}']={}; state.quizAnswers['${topic.id}'][${qi}]=${oi}; renderActiveTab();"
                         class="text-left px-3 py-2 text-xs sm:text-sm rounded-lg border transition ${cls}">
                         ${String.fromCharCode(65 + oi)}. ${opt}
                       </button>
@@ -1412,19 +1925,21 @@
     // =========================================================================
     // TAB 6: GLOSSARY & FLASHCARDS
     // =========================================================================
-    function renderGlossaryTab() {
-      const filtered = GLOSSARY_1_1.filter(g =>
+    function renderGlossaryTab(topic) {
+      const gList = glossaryForTopic(topic.id);
+      const filtered = gList.filter(g =>
         g.term.toLowerCase().includes(state.glossaryFilter.toLowerCase()) ||
         g.def.toLowerCase().includes(state.glossaryFilter.toLowerCase())
       );
-      const card = GLOSSARY_1_1[state.flashcardIndex % GLOSSARY_1_1.length];
+      const safeIdx = state.flashcardIndex % gList.length;
+      const card = gList[safeIdx];
 
       return `
         <!-- Flashcard Flip Mode -->
         <div class="surface-card rounded-xl p-4 sm:p-5 shadow-xs space-y-3">
           <div class="flex items-center justify-between">
-            <h2 class="font-bold text-base">Quick Revision Flashcards</h2>
-            <span class="text-xs text-muted">${state.flashcardIndex + 1} / ${GLOSSARY_1_1.length}</span>
+            <h2 class="font-bold text-base">Quick Revision Flashcards (${topic.title})</h2>
+            <span class="text-xs text-muted">${safeIdx + 1} / ${gList.length}</span>
           </div>
           <div onclick="state.flashcardFlipped=!state.flashcardFlipped; renderActiveTab();"
             class="flashcard ${state.flashcardFlipped ? 'flipped' : ''} cursor-pointer h-36 relative">
@@ -1440,9 +1955,9 @@
             </div>
           </div>
           <div class="flex justify-between">
-            <button type="button" onclick="state.flashcardIndex=(state.flashcardIndex-1+${GLOSSARY_1_1.length})%${GLOSSARY_1_1.length}; state.flashcardFlipped=false; renderActiveTab();"
+            <button type="button" onclick="state.flashcardIndex=(state.flashcardIndex-1+${gList.length})%${gList.length}; state.flashcardFlipped=false; renderActiveTab();"
               class="px-3 py-1.5 text-xs font-semibold rounded-lg muted-surface hover:border-teal-500">&larr; Prev Card</button>
-            <button type="button" onclick="state.flashcardIndex=(state.flashcardIndex+1)%${GLOSSARY_1_1.length}; state.flashcardFlipped=false; renderActiveTab();"
+            <button type="button" onclick="state.flashcardIndex=(state.flashcardIndex+1)%${gList.length}; state.flashcardFlipped=false; renderActiveTab();"
               class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-teal-600 text-white">Next Card &rarr;</button>
           </div>
         </div>
@@ -1473,6 +1988,8 @@
       state.unitId = unitId;
       state.topicId = topicId;
       state.activeTab = 'notes';
+      state.flashcardIndex = 0;
+      state.flashcardFlipped = false;
       closeDrawer();
       renderSidebars();
       renderHeaderAndNav();
@@ -1498,7 +2015,7 @@
 
     function openPopover(ev, term) {
       ev.stopPropagation();
-      const entry = GLOSSARY_1_1.find(g => g.term.toLowerCase() === term.toLowerCase());
+      const entry = allGlossaryTerms().find(g => g.term.toLowerCase() === term.toLowerCase());
       if (!entry) return;
       const pop = document.getElementById('glossary-popover');
       document.getElementById('popover-term').textContent = entry.term;
@@ -1572,7 +2089,12 @@
       });
       GLOSSARY_1_1.forEach(g => {
         if (g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q)) {
-          matches.push({ label: `Glossary: ${g.term} — ${g.def.slice(0, 70)}...`, action: `selectTopic('unit1','1.1'); switchTab('glossary');` });
+          matches.push({ label: `Glossary (1.1): ${g.term} — ${g.def.slice(0, 70)}...`, action: `selectTopic('unit1','1.1'); switchTab('glossary');` });
+        }
+      });
+      GLOSSARY_1_2.forEach(g => {
+        if (g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q)) {
+          matches.push({ label: `Glossary (1.2): ${g.term} — ${g.def.slice(0, 70)}...`, action: `selectTopic('unit1','1.2'); switchTab('glossary');` });
         }
       });
       list.innerHTML = matches.length
